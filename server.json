@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "dev.signalcraftlabs/infrapulse",
+  "title": "InfraPulse MCP by SignalCraft Labs",
+  "description": "Pre-flight infrastructure status across 12 cloud/AI/payment/gaming providers (+ 30d history), batch package CVE/CISA-KEV verification, edge DNS/HTTP diagnostics, and live LLM pricing/health oracle for AI agents.",
+  "websiteUrl": "https://signalcraftlabs.dev",
+  "repository": {
+    "url": "https://github.com/signalcraftlabs-dev/mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://signalcraftlabs.dev/mcp"
+    }
+  ]
+}
