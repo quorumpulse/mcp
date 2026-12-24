@@ -2,13 +2,13 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "dev.signalcraftlabs/marketpulse",
   "title": "MarketPulse MCP by SignalCraft Labs",
-  "description": "SEC EDGAR filings & XBRL financials (10k+ tickers), FRED/ECB macro & infra/cyber catalysts.",
+  "description": "SEC EDGAR filings & XBRL (10k+ tickers), cached FRED/ECB macro & 24-provider/cyber catalysts.",
   "websiteUrl": "https://signalcraftlabs.dev",
   "repository": {
     "url": "https://github.com/signalcraftlabs-dev/mcp",
     "source": "github"
   },
-  "version": "0.1.0",
+  "version": "0.2.0",
   "remotes": [
     {
       "type": "streamable-http",
