@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "infrapulse": {
+      "url": "https://signalcraftlabs.dev/mcp"
+    },
+    "marketpulse": {
+      "url": "https://signalcraftlabs.dev/markets/mcp"
+    }
+  }
+}
