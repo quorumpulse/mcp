@@ -2,13 +2,13 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "dev.signalcraftlabs/infrapulse",
   "title": "InfraPulse MCP by SignalCraft Labs",
-  "description": "Cloud/AI status (12 providers), npm/PyPI CVE & CISA KEV checks, DNS/HTTP triage & LLM pricing.",
+  "description": "24-provider cloud/AI/registry status & 30d uptime, CVE/KEV checks, DNS/HTTP triage & LLM pricing.",
   "websiteUrl": "https://signalcraftlabs.dev",
   "repository": {
     "url": "https://github.com/signalcraftlabs-dev/mcp",
     "source": "github"
   },
-  "version": "0.1.0",
+  "version": "0.2.0",
   "remotes": [
     {
       "type": "streamable-http",
