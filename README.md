@@ -1,27 +1,28 @@
-# SignalCraft Labs — Remote MCP Servers (`InfraPulse` & `MarketPulse`)
+# QuorumPulse — Remote MCP Servers (`InfraPulse`, `MarketPulse` & `PulseGuard`)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Transport: Streamable HTTP](https://img.shields.io/badge/MCP-Streamable%20HTTP-38bdf8.svg)](https://signalcraftlabs.dev)
-[![Edge: Cloudflare Workers](https://img.shields.io/badge/Hosted-Cloudflare%20Global%20Edge-f38020.svg)](https://signalcraftlabs.dev)
+[![Transport: Streamable HTTP](https://img.shields.io/badge/MCP-Streamable%20HTTP-38bdf8.svg)](https://quorumpulse.com)
+[![Edge: Cloudflare Workers](https://img.shields.io/badge/Hosted-Cloudflare%20Global%20Edge-f38020.svg)](https://quorumpulse.com)
 
-**Deterministic, sub-50ms remote Model Context Protocol (MCP) servers engineered for AI coding, DevOps, security, and financial research agents—with minimal context tax and zero login walls.**
+**Verified consensus ground truth and edge guardrails for AI agents—three ultra-lean, sub-50ms remote Model Context Protocol (MCP) servers with `readOnlyHint` annotations, built-in MCP Prompts, and zero login walls.**
 
-- **Website & Live Docs:** https://signalcraftlabs.dev
-- **Pricing (€0 Free Discovery / €29 Pro):** https://signalcraftlabs.dev/pricing
-- **Agent Spec (`llms.txt`):** https://signalcraftlabs.dev/llms.txt
-- **OpenAPI 3.1 Spec:** https://signalcraftlabs.dev/openapi.json
-- **Contact:** `hello@signalcraftlabs.dev`
+- **Website & Live Demo:** https://quorumpulse.com
+- **Pricing (€0 Free Discovery / €29 Pro):** https://quorumpulse.com/pricing
+- **Agent Spec (`llms.txt`):** https://quorumpulse.com/llms.txt
+- **OpenAPI 3.1 Spec:** https://quorumpulse.com/openapi.json
+- **Contact & Support:** `hello@quorumpulse.com` / `support@quorumpulse.com`
 
 ---
 
 ## Quick Connect (Zero Signup — 100 Free Calls/Day)
 
-Both endpoints run natively over **Streamable HTTP** with zero local installs, zero API keys required for the free tier, and unlimited free `tools/list` discovery.
+All three endpoints run natively over **Streamable HTTP** with zero Docker/local installs, zero API keys required for the free tier, `readOnlyHint: true` annotations for frictionless agent auto-approval, and unlimited free `tools/list` discovery.
 
 ### Claude Code
 ```bash
-claude mcp add --transport http infrapulse https://signalcraftlabs.dev/mcp
-claude mcp add --transport http marketpulse https://signalcraftlabs.dev/markets/mcp
+claude mcp add --transport http infrapulse https://quorumpulse.com/mcp
+claude mcp add --transport http marketpulse https://quorumpulse.com/markets/mcp
+claude mcp add --transport http pulseguard https://quorumpulse.com/guard/mcp
 ```
 
 ### Cursor / Windsurf / VS Code / Antigravity (`mcp.json`)
@@ -29,22 +30,25 @@ claude mcp add --transport http marketpulse https://signalcraftlabs.dev/markets/
 {
   "mcpServers": {
     "infrapulse": {
-      "url": "https://signalcraftlabs.dev/mcp"
+      "url": "https://quorumpulse.com/mcp"
     },
     "marketpulse": {
-      "url": "https://signalcraftlabs.dev/markets/mcp"
+      "url": "https://quorumpulse.com/markets/mcp"
+    },
+    "pulseguard": {
+      "url": "https://quorumpulse.com/guard/mcp"
     }
   }
 }
 ```
 
-*(With a SignalCraft Labs Pro API key, pass `"headers": { "Authorization": "Bearer sc_live_..." }` — one key unlocks both MCP servers and all REST endpoints for 100,000 calls/month.)*
+*(With a QuorumPulse Pro API key, pass `"headers": { "Authorization": "Bearer sc_live_..." }` — one key unlocks all 3 MCP servers and all REST endpoints for 100,000 calls/month.)*
 
 ---
 
-## 1. InfraPulse MCP (`https://signalcraftlabs.dev/mcp`)
+## 1. InfraPulse MCP (`https://quorumpulse.com/mcp`)
 
-*4 compact tools (<1,500 tokens total schema footprint) built for coding, SRE, DevOps, and security agents.*
+*4 compact read-only tools + 1 workflow prompt (`preflight_deploy_check`) built for coding, SRE, DevOps, and security agents.*
 
 | Tool | Purpose | Authoritative Sources |
 | :--- | :--- | :--- |
@@ -53,35 +57,52 @@ claude mcp add --transport http marketpulse https://signalcraftlabs.dev/markets/
 | **`diagnose_endpoint`** | Edge network triage for any public domain/URL: DNS (`A`/`AAAA`/`CNAME`/`TXT`/`MX` + DNSSEC) + SSRF-hardened HTTP/TLS latency, redirect chain, and headers. Never returns untrusted HTML. | Cloudflare DoH (`1.1.1.1`) + Edge HTTP probe |
 | **`compare_llm_models`** | Read-only pricing, context limits, deprecations, and cheapest healthy cross-provider fallback across OpenAI, Anthropic, Google Gemini, Mistral, Groq, and DeepSeek joined live with outage feeds. | Curated versioned catalog + live health join |
 
-**Server Card:** https://signalcraftlabs.dev/.well-known/mcp/server-card.json
+**Server Card:** https://quorumpulse.com/.well-known/mcp/server-card.json
 
 ---
 
-## 2. MarketPulse MCP (`https://signalcraftlabs.dev/markets/mcp`)
+## 2. MarketPulse MCP (`https://quorumpulse.com/markets/mcp`)
 
-*3 compact tools built for financial research, quant, and macro agents—every figure anchored to an immutable official URI.*
+*3 compact read-only tools + 1 workflow prompt (`company_earnings_brief`) built for financial research, quant, and macro agents—zero Docker setup, every figure anchored to an immutable official URI.*
 
 | Tool | Purpose | Authoritative Sources |
 | :--- | :--- | :--- |
-| **`get_sec_filings_and_financials`** | Live SEC EDGAR `8-K`, `10-K`, `10-Q`, and `Form 4` filings plus XBRL Revenue, Net Income & Diluted EPS across **10,000+ US public tickers**, with canonical `sec.gov` URLs. | SEC EDGAR Submissions & XBRL `companyconcept` APIs |
-| **`get_macro_pulse`** | Live US FRED rates (`FEDFUNDS`, `DGS10`, `DGS2` + computed 10Y–2Y spread, `CPIAUCSL`, `UNRATE`, `VIXCLS`) paired with ECB Deposit Facility rate & EUR FX reference rates. | Federal Reserve Bank of St. Louis (FRED), European Central Bank |
+| **`get_sec_filings_and_financials`** | Live SEC EDGAR `8-K`, `10-K`, `10-Q`, and `Form 4` filings plus **6 XBRL fundamentals** (Revenue, Operating Income, Net Income, Diluted EPS, Operating Cash Flow, Cash & Equivalents) across **10,000+ US public tickers**, with canonical `sec.gov` URLs. | SEC EDGAR Submissions & XBRL `companyconcept` APIs |
+| **`get_macro_pulse`** | Pre-warmed US FRED rates (`FEDFUNDS`, `DGS10`, `DGS2` + computed 10Y–2Y spread, `CPIAUCSL`, `UNRATE`, `VIXCLS`) paired with ECB Deposit Facility rate & EUR FX reference rates. | Federal Reserve Bank of St. Louis (FRED), European Central Bank |
 | **`get_sector_catalysts`** | Correlates live outages across 24 cloud/AI/data/commerce/comms/gaming providers (`AMZN`, `GOOGL`, `MSFT`, `NET`, `MDB`, `SHOP`, `COIN`, `CRM`, `TWLO`) and recent 30-day CISA KEV advisories directly to impacted public tickers across 6 sectors. | InfraPulse live health + CISA KEV catalog |
 
-**Server Card:** https://signalcraftlabs.dev/.well-known/mcp/markets-server-card.json
+**Server Card:** https://quorumpulse.com/.well-known/mcp/markets-server-card.json
+
+---
+
+## 3. PulseGuard MCP (`https://quorumpulse.com/guard/mcp` · alias `https://gw.quorumpulse.com/mcp`)
+
+*3 deterministic edge guardrail & token-optimization tools + 1 workflow prompt (`guard_untrusted_tool_output`).*
+
+| Tool | Purpose | Key Guarantee |
+| :--- | :--- | :--- |
+| **`scan_payload_security`** | `<10ms` edge firewall scanning inbound text for indirect prompt injections, hidden Unicode controls, and markdown exfiltration traps—and outbound arguments for leaked AWS, Stripe, GitHub, LLM keys, PEMs, JWTs, and PII. | Transient edge execution (payloads never stored) |
+| **`compress_tool_catalog`** | Fast BM25 dynamic tool selector that filters up to 150 candidate MCP tool definitions down to top-K matches with exact token-reduction stats (typically **75%–92%** context savings). | Cuts MCP schema tax immediately |
+| **`check_loop_and_budget_guard`** | 60-second sliding-window runaway loop & call-budget circuit breaker joined live with InfraPulse's 24-provider outage monitor to short-circuit retries against down APIs. | SHA-256 hashed call fingerprints only |
+
+**Server Card:** https://quorumpulse.com/.well-known/mcp/guard-server-card.json
 
 ---
 
 ## Dual REST JSON API
 
-Every tool is also available over standard HTTPS REST (see [examples/smoke-test.sh](examples/smoke-test.sh) and https://signalcraftlabs.dev/openapi.json):
+Every tool is also available over standard HTTPS REST (see [examples/smoke-test.sh](examples/smoke-test.sh) and https://quorumpulse.com/openapi.json):
 
-- `GET https://signalcraftlabs.dev/api/v1/stack-health?category=ai` *(or `?category=all` for all 24 providers)*
-- `POST https://signalcraftlabs.dev/api/v1/package-safety`
-- `GET https://signalcraftlabs.dev/api/v1/diagnose-endpoint?target=cloudflare.com`
-- `GET https://signalcraftlabs.dev/api/v1/llm-models?tier=coding`
-- `GET https://signalcraftlabs.dev/api/v1/markets/sec?ticker=NVDA`
-- `GET https://signalcraftlabs.dev/api/v1/markets/macro`
-- `GET https://signalcraftlabs.dev/api/v1/markets/catalysts`
+- `GET https://quorumpulse.com/api/v1/stack-health?category=ai` *(or `?category=all` for all 24 providers)*
+- `POST https://quorumpulse.com/api/v1/package-safety`
+- `GET https://quorumpulse.com/api/v1/diagnose-endpoint?target=cloudflare.com`
+- `GET https://quorumpulse.com/api/v1/llm-models?tier=coding`
+- `GET https://quorumpulse.com/api/v1/markets/sec?ticker=NVDA`
+- `GET https://quorumpulse.com/api/v1/markets/macro`
+- `GET https://quorumpulse.com/api/v1/markets/catalysts`
+- `POST https://quorumpulse.com/api/v1/guard/scan`
+- `POST https://quorumpulse.com/api/v1/guard/compress`
+- `POST https://quorumpulse.com/api/v1/guard/loop-check`
 
 ---
 
@@ -89,16 +110,16 @@ Every tool is also available over standard HTTPS REST (see [examples/smoke-test.
 
 | Tier | Price | Quota |
 | :--- | :--- | :--- |
-| **Free Discovery** | **€0** *(no signup)* | Unlimited `tools/list` + **100 calls/day** per IP |
-| **Pro Developer / Team** | **€29 / month** | **100,000 calls/month** across all SignalCraft MCP endpoints + instant Bearer API key |
+| **Free Discovery** | **€0** *(no signup)* | Unlimited `tools/list` + **100 calls/day** per IP across all 10 tools |
+| **Pro Developer / Team** | **€29 / month** | **100,000 calls/month** across InfraPulse, MarketPulse & PulseGuard + instant Bearer API key |
 | **Scale Overage** | **€0.002 / call** | Async metered overage with hard spend caps & idempotency protection |
 
-Upgrade anytime at **https://signalcraftlabs.dev/pricing**.
+Upgrade anytime at **https://quorumpulse.com/pricing**.
 
 ---
 
 ## Repository Contents
 
-This public repository hosts documentation, Official MCP Registry manifests (`server.json`, `markets-server.json`), Glama ownership verification (`glama.json`), and client integration examples for SignalCraft Labs' managed remote MCP services.
+This public repository hosts documentation, Official MCP Registry manifests (`server.json`, `markets-server.json`, `guard-server.json`), Glama ownership verification (`glama.json`), and client integration examples for QuorumPulse's managed remote MCP services.
 
-MIT License © 2026 SignalCraft Labs
+MIT License © 2026 QuorumPulse

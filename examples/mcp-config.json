@@ -1,10 +1,13 @@
 {
   "mcpServers": {
     "infrapulse": {
-      "url": "https://signalcraftlabs.dev/mcp"
+      "url": "https://quorumpulse.com/mcp"
     },
     "marketpulse": {
-      "url": "https://signalcraftlabs.dev/markets/mcp"
+      "url": "https://quorumpulse.com/markets/mcp"
+    },
+    "pulseguard": {
+      "url": "https://quorumpulse.com/guard/mcp"
     }
   }
 }

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.quorumpulse/pulseguard",
+  "title": "PulseGuard MCP by QuorumPulse",
+  "description": "Edge prompt-injection & secret firewall, BM25 MCP token compressor & loop/outage circuit breaker.",
+  "websiteUrl": "https://quorumpulse.com",
+  "repository": {
+    "url": "https://github.com/quorumpulse/mcp",
+    "source": "github"
+  },
+  "version": "0.3.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://quorumpulse.com/guard/mcp"
+    }
+  ]
+}
