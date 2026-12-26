@@ -1,6 +1,6 @@
 # QuorumPulse — Remote MCP Servers (`InfraPulse`, `MarketPulse` & `PulseGuard`)
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: Proprietary](https://img.shields.io/badge/License-All%20Rights%20Reserved-64748b.svg)](LICENSE)
 [![Transport: Streamable HTTP](https://img.shields.io/badge/MCP-Streamable%20HTTP-38bdf8.svg)](https://quorumpulse.com)
 [![Edge: Cloudflare Workers](https://img.shields.io/badge/Hosted-Cloudflare%20Global%20Edge-f38020.svg)](https://quorumpulse.com)
 
@@ -130,4 +130,4 @@ Upgrade anytime at **https://quorumpulse.com/pricing**.
 
 This public repository hosts documentation, Official MCP Registry manifests (`server.json`, `markets-server.json`, `guard-server.json`), Glama ownership verification (`glama.json`), and client integration examples for QuorumPulse's managed remote MCP services.
 
-MIT License © 2026 QuorumPulse
+© 2026 QuorumPulse. All rights reserved. *(Client integration snippets in `examples/` may be freely used to connect to QuorumPulse services.)*

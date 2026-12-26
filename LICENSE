@@ -1,21 +1,17 @@
-MIT License
+Copyright (c) 2026 QuorumPulse. All rights reserved.
 
-Copyright (c) 2026 SignalCraft Labs
+This repository contains public documentation, Official MCP Registry manifests,
+and client integration snippets for QuorumPulse's hosted remote MCP and REST
+services (https://quorumpulse.com).
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+1. Permitted Client Integration Use
+   You may freely copy and use the MCP client configuration snippets in README.md
+   and the examples/ directory solely to connect your AI agents, IDEs, or
+   applications to QuorumPulse's hosted services, subject to the QuorumPulse
+   Terms of Service (https://quorumpulse.com/terms).
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+2. Reservation of Rights
+   All QuorumPulse trademarks, logos, brand assets, hosted services, APIs,
+   reliability datasets, and underlying proprietary software remain the exclusive
+   property of QuorumPulse. No license is granted to copy, redistribute, mirror,
+   sublicense, or commercially resell QuorumPulse's services or brand assets.
