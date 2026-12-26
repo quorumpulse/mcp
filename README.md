@@ -6,15 +6,23 @@
 
 **Verified consensus ground truth and edge guardrails for AI agents—three ultra-lean, sub-50ms remote Model Context Protocol (MCP) servers with `readOnlyHint` annotations, built-in MCP Prompts, and zero login walls.**
 
-- **Website & Live Demo:** https://quorumpulse.com
-- **Pricing (€0 Free Discovery / €29 Pro):** https://quorumpulse.com/pricing
+- **Website & Live Edge Demos:** https://quorumpulse.com
+- **Pricing (€0 Free / €9 Indie / €29 Pro):** https://quorumpulse.com/pricing
 - **Agent Spec (`llms.txt`):** https://quorumpulse.com/llms.txt
 - **OpenAPI 3.1 Spec:** https://quorumpulse.com/openapi.json
 - **Contact & Support:** `hello@quorumpulse.com` / `support@quorumpulse.com`
 
 ---
 
-## Quick Connect (Zero Signup — 100 Free Calls/Day)
+## 1-Click IDE Install (Zero Login — 100 Free Calls/Day)
+
+| Server | Tools | Cursor | VS Code |
+| :--- | :--- | :---: | :---: |
+| **InfraPulse** (`https://quorumpulse.com/mcp`) | 24-provider status, CVE/KEV, DNS/HTTP, LLM oracle | [![Add to Cursor](https://img.shields.io/badge/Cursor-Install_InfraPulse-0ea5e9?style=flat-square)](https://cursor.com/en/install-mcp?name=infrapulse&config=eyJ0eXBlIjoiaHR0cCIsInVybCI6Imh0dHBzOi8vcXVvcnVtcHVsc2UuY29tL21jcCJ9) | [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_InfraPulse-007acc?style=flat-square)](https://vscode.dev/redirect/mcp/install?name=infrapulse&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fquorumpulse.com%2Fmcp%22%7D) |
+| **MarketPulse** (`https://quorumpulse.com/markets/mcp`) | SEC EDGAR XBRL (10k+ tickers), FRED/ECB macro, catalysts | [![Add to Cursor](https://img.shields.io/badge/Cursor-Install_MarketPulse-8b5cf6?style=flat-square)](https://cursor.com/en/install-mcp?name=marketpulse&config=eyJ0eXBlIjoiaHR0cCIsInVybCI6Imh0dHBzOi8vcXVvcnVtcHVsc2UuY29tL21hcmtldHMvbWNwIn0%3D) | [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_MarketPulse-007acc?style=flat-square)](https://vscode.dev/redirect/mcp/install?name=marketpulse&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fquorumpulse.com%2Fmarkets%2Fmcp%22%7D) |
+| **PulseGuard** (`https://quorumpulse.com/guard/mcp`) | `<10ms` prompt-injection firewall, BM25 compressor, loop-breaker | [![Add to Cursor](https://img.shields.io/badge/Cursor-Install_PulseGuard-10b981?style=flat-square)](https://cursor.com/en/install-mcp?name=pulseguard&config=eyJ0eXBlIjoiaHR0cCIsInVybCI6Imh0dHBzOi8vcXVvcnVtcHVsc2UuY29tL2d1YXJkL21jcCJ9) | [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_PulseGuard-007acc?style=flat-square)](https://vscode.dev/redirect/mcp/install?name=pulseguard&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fquorumpulse.com%2Fguard%2Fmcp%22%7D) |
+
+## Quick Connect (CLI & JSON)
 
 All three endpoints run natively over **Streamable HTTP** with zero Docker/local installs, zero API keys required for the free tier, `readOnlyHint: true` annotations for frictionless agent auto-approval, and unlimited free `tools/list` discovery.
 
@@ -42,7 +50,7 @@ claude mcp add --transport http pulseguard https://quorumpulse.com/guard/mcp
 }
 ```
 
-*(With a QuorumPulse Pro API key, pass `"headers": { "Authorization": "Bearer sc_live_..." }` — one key unlocks all 3 MCP servers and all REST endpoints for 100,000 calls/month.)*
+*(With a QuorumPulse Indie or Pro API key, pass `"headers": { "Authorization": "Bearer sc_live_..." }` — one key unlocks all 3 MCP servers and all REST endpoints.)*
 
 ---
 
@@ -111,8 +119,8 @@ Every tool is also available over standard HTTPS REST (see [examples/smoke-test.
 | Tier | Price | Quota |
 | :--- | :--- | :--- |
 | **Free Discovery** | **€0** *(no signup)* | Unlimited `tools/list` + **100 calls/day** per IP across all 10 tools |
-| **Pro Developer / Team** | **€29 / month** | **100,000 calls/month** across InfraPulse, MarketPulse & PulseGuard + instant Bearer API key |
-| **Scale Overage** | **€0.002 / call** | Async metered overage with hard spend caps & idempotency protection |
+| **Indie Developer** | **€9 / month** | **15,000 calls/month** across InfraPulse, MarketPulse & PulseGuard + instant Bearer API key |
+| **Pro & Team** | **€29 / month** | **150,000 calls/month** across all 3 MCP servers & REST APIs + priority edge routing & EU EUR invoices |
 
 Upgrade anytime at **https://quorumpulse.com/pricing**.
 
