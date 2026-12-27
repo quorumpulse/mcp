@@ -1,0 +1,19 @@
+{
+  "name": "quorumpulse",
+  "version": "1.1.1",
+  "description": "Official QuorumPulse plugin marketplace — remote Streamable HTTP MCP servers for infrastructure reliability (InfraPulse), verified SEC/macro financial data (MarketPulse), and edge agent security & token compression (PulseGuard).",
+  "owner": {
+    "name": "QuorumPulse",
+    "email": "support@quorumpulse.com",
+    "url": "https://quorumpulse.com"
+  },
+  "plugins": [
+    {
+      "name": "quorumpulse",
+      "displayName": "QuorumPulse (InfraPulse, MarketPulse & PulseGuard)",
+      "description": "50-provider live cloud/AI status & blast-radius, package CVE/CISA-KEV/typosquatting verification, SEC EDGAR XBRL & FRED/ECB macro, plus <10ms prompt-injection firewall & BM25 MCP tool compressor.",
+      "version": "1.1.1",
+      "source": "."
+    }
+  ]
+}

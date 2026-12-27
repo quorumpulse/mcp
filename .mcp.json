@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "infrapulse": {
+      "type": "http",
+      "url": "https://quorumpulse.com/mcp"
+    },
+    "marketpulse": {
+      "type": "http",
+      "url": "https://quorumpulse.com/markets/mcp"
+    },
+    "pulseguard": {
+      "type": "http",
+      "url": "https://quorumpulse.com/guard/mcp"
+    }
+  }
+}

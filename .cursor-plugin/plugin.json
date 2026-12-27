@@ -1,0 +1,24 @@
+{
+  "name": "quorumpulse",
+  "version": "1.1.1",
+  "description": "Sub-50ms remote Streamable HTTP MCP servers for AI coding, SRE, finance & security agents: 50-provider cloud/AI status & blast-radius, package CVE/CISA-KEV/typosquatting safety, SEC EDGAR XBRL & FRED/ECB macro, plus <10ms prompt-injection firewall & BM25 MCP tool compressor.",
+  "author": {
+    "name": "QuorumPulse",
+    "email": "support@quorumpulse.com",
+    "url": "https://quorumpulse.com"
+  },
+  "homepage": "https://quorumpulse.com",
+  "category": "Developer Tools",
+  "tags": [
+    "mcp",
+    "devops",
+    "monitoring",
+    "security",
+    "supply-chain",
+    "finance",
+    "prompt-injection",
+    "llm-pricing"
+  ],
+  "skills": "skills/",
+  "mcpServers": ".mcp.json"
+}

@@ -30,12 +30,23 @@
 
 All three endpoints run natively over **Streamable HTTP** with zero Docker/local installs, zero API keys required for the free tier, `readOnlyHint: true` annotations for frictionless agent auto-approval, and unlimited free `tools/list` discovery.
 
+### Universal Agent Skill (`skills.sh` — Claude Code, Cursor, Copilot, Gemini CLI, Codex)
+```bash
+npx skills add quorumpulse/mcp
+```
+
 ### Gemini CLI Extension (Official 1-Command Install)
 ```bash
 gemini extensions install https://github.com/quorumpulse/mcp
 ```
 
-### Claude Code
+### Claude Code Plugin Marketplace
+```bash
+/plugin marketplace add quorumpulse/mcp
+/plugin install quorumpulse@quorumpulse
+```
+
+### Claude Code (Direct HTTP MCP)
 ```bash
 claude mcp add --transport http infrapulse https://quorumpulse.com/mcp
 claude mcp add --transport http marketpulse https://quorumpulse.com/markets/mcp
