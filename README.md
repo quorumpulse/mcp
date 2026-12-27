@@ -7,7 +7,7 @@
 **Verified consensus ground truth and edge guardrails for AI agents—three ultra-lean, sub-50ms remote Model Context Protocol (MCP) servers with `readOnlyHint` annotations, built-in MCP Prompts, and zero login walls.**
 
 - **Website & Live Edge Demos:** https://quorumpulse.com
-- **Live Backbone Status (32 Providers) & Outage RSS:** https://quorumpulse.com/status · https://quorumpulse.com/status/feed.xml
+- **Live Backbone Status (50 Providers) & Outage RSS:** https://quorumpulse.com/status · https://quorumpulse.com/status/feed.xml
 - **Privacy & Compliance:** EU-Built (Vilnius, EU) · Stateless Edge Execution · **Zero Data Retention (ZDR)** · Zero Tracking Cookies
 - **Pricing (€0 Free / €5 Starter Pack / €9 Indie / €29 Pro):** https://quorumpulse.com/pricing
 - **Agent Spec (`llms.txt`):** https://quorumpulse.com/llms.txt
@@ -20,7 +20,7 @@
 
 | Server | Tools | Cursor | VS Code |
 | :--- | :--- | :---: | :---: |
-| **InfraPulse** (`https://quorumpulse.com/mcp`) | 32-provider status + latency anomalies, CVE/KEV, DNS/HTTP, live LLM oracle | [![Add to Cursor](https://img.shields.io/badge/Cursor-Install_InfraPulse-0ea5e9?style=flat-square)](https://cursor.com/en/install-mcp?name=infrapulse&config=eyJ0eXBlIjoiaHR0cCIsInVybCI6Imh0dHBzOi8vcXVvcnVtcHVsc2UuY29tL21jcCJ9) | [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_InfraPulse-007acc?style=flat-square)](https://vscode.dev/redirect/mcp/install?name=infrapulse&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fquorumpulse.com%2Fmcp%22%7D) |
+| **InfraPulse** (`https://quorumpulse.com/mcp`) | 50-provider status + blast-radius + latency anomalies, CVE/KEV, DNS/HTTP, live LLM oracle | [![Add to Cursor](https://img.shields.io/badge/Cursor-Install_InfraPulse-0ea5e9?style=flat-square)](https://cursor.com/en/install-mcp?name=infrapulse&config=eyJ0eXBlIjoiaHR0cCIsInVybCI6Imh0dHBzOi8vcXVvcnVtcHVsc2UuY29tL21jcCJ9) | [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_InfraPulse-007acc?style=flat-square)](https://vscode.dev/redirect/mcp/install?name=infrapulse&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fquorumpulse.com%2Fmcp%22%7D) |
 | **MarketPulse** (`https://quorumpulse.com/markets/mcp`) | SEC EDGAR XBRL (10k+ tickers), FRED/ECB macro, catalysts | [![Add to Cursor](https://img.shields.io/badge/Cursor-Install_MarketPulse-8b5cf6?style=flat-square)](https://cursor.com/en/install-mcp?name=marketpulse&config=eyJ0eXBlIjoiaHR0cCIsInVybCI6Imh0dHBzOi8vcXVvcnVtcHVsc2UuY29tL21hcmtldHMvbWNwIn0%3D) | [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_MarketPulse-007acc?style=flat-square)](https://vscode.dev/redirect/mcp/install?name=marketpulse&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fquorumpulse.com%2Fmarkets%2Fmcp%22%7D) |
 | **PulseGuard** (`https://quorumpulse.com/guard/mcp`) | `<10ms` prompt-injection firewall, BM25 compressor, loop-breaker | [![Add to Cursor](https://img.shields.io/badge/Cursor-Install_PulseGuard-10b981?style=flat-square)](https://cursor.com/en/install-mcp?name=pulseguard&config=eyJ0eXBlIjoiaHR0cCIsInVybCI6Imh0dHBzOi8vcXVvcnVtcHVsc2UuY29tL2d1YXJkL21jcCJ9) | [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_PulseGuard-007acc?style=flat-square)](https://vscode.dev/redirect/mcp/install?name=pulseguard&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fquorumpulse.com%2Fguard%2Fmcp%22%7D) |
 
@@ -84,7 +84,7 @@ claude mcp add --transport http pulseguard https://quorumpulse.com/guard/mcp
 
 | Tool | Purpose | Authoritative Sources |
 | :--- | :--- | :--- |
-| **`check_stack_health`** | Real-time status, active incidents, degraded components, blast radius, 30d uptime %, and **silent latency anomaly detection** (≥3× 30d rolling baseline) across **32 Internet backbone providers** (`cloud`: aws, gcp, azure, cloudflare, vercel, digitalocean, render, netlify; `ai`: openai, anthropic, groq, mistral, perplexity, cursor, elevenlabs, fireworks; `devops`: github, npm, pypi, docker, sentry, linear, atlassian; `data`: supabase, mongodb; `commerce`: stripe, shopify, coinbase; `comms`: slack, twilio, discord; `gaming`: steam). Supports `category` presets (`ai`, `cloud`, `devops`, `all`). | Atlassian Statuspage v2, AWS & Azure Health RSS, GCP JSON, Slack v2, 30d D1 Baselines |
+| **`check_stack_health`** | Real-time status, active incidents, degraded components, **cascading dependency blast-radius**, 30d uptime %, and **silent latency anomaly detection** (≥3× 30d rolling baseline) across **50 Internet backbone providers** (`cloud`: aws, gcp, azure, cloudflare, vercel, digitalocean, render, netlify, flyio, hashicorp; `ai`: openai, anthropic, groq, mistral, perplexity, cursor, elevenlabs, fireworks, cohere; `devops`: github, npm, pypi, docker, sentry, linear, atlassian, bitbucket, circleci, grafana, postman, snyk; `data`: supabase, mongodb, snowflake, confluent, pinecone, upstash, clerk; `commerce`: stripe, shopify, coinbase, hubspot; `comms`: slack, twilio, discord, resend, sendgrid, figma, notion; `gaming`: steam). Supports `category` presets (`ai`, `cloud`, `devops`, `data`, `all`). | Atlassian Statuspage v2, AWS & Azure Health RSS, GCP JSON, Slack v2, 30d D1 Baselines |
 | **`verify_package_safety`** | Batch-verifies 1–10 packages (`npm`, `PyPI`, `crates.io`, `Go`) for live existence, latest version, deprecation, CVEs/GHSAs, and active exploitation. | Live npm & PyPI registries, OSV.dev `/v1/querybatch`, CISA KEV |
 | **`diagnose_endpoint`** | Edge network triage for any public domain/URL: DNS (`A`/`AAAA`/`CNAME`/`TXT`/`MX` + DNSSEC) + SSRF-hardened HTTP/TLS latency, redirect chain, and headers. Never returns untrusted HTML. | Cloudflare DoH (`1.1.1.1`) + Edge HTTP probe |
 | **`compare_llm_models`** | Auto-updating LLM pricing, context limits, deprecations, and cheapest healthy cross-provider fallback across OpenAI, Anthropic, Google Gemini, Mistral, Groq, DeepSeek, xAI, Qwen, and Moonshot Kimi joined live with outage feeds. | Live 6h pricing sync + curated fallback + live health join |
@@ -101,7 +101,7 @@ claude mcp add --transport http pulseguard https://quorumpulse.com/guard/mcp
 | :--- | :--- | :--- |
 | **`get_sec_filings_and_financials`** | Live SEC EDGAR `8-K`, `10-K`, `10-Q`, and `Form 4` filings plus **6 XBRL fundamentals** (Revenue, Operating Income, Net Income, Diluted EPS, Operating Cash Flow, Cash & Equivalents) across **10,000+ US public tickers**, with canonical `sec.gov` URLs. | SEC EDGAR Submissions & XBRL `companyconcept` APIs |
 | **`get_macro_pulse`** | Pre-warmed US FRED rates (`FEDFUNDS`, `DGS10`, `DGS2` + computed 10Y–2Y spread, `CPIAUCSL`, `UNRATE`, `VIXCLS`) paired with ECB Deposit Facility rate & EUR FX reference rates. | Federal Reserve Bank of St. Louis (FRED), European Central Bank |
-| **`get_sector_catalysts`** | Correlates live outages across 32 cloud/AI/data/commerce/comms/gaming providers (`AMZN`, `GOOGL`, `MSFT`, `NET`, `DOCN`, `TEAM`, `MDB`, `SHOP`, `COIN`, `CRM`, `TWLO`) and recent 30-day CISA KEV advisories directly to impacted public tickers across 6 sectors. | InfraPulse live health + CISA KEV catalog |
+| **`get_sector_catalysts`** | Correlates live outages across 50 cloud/AI/DevOps/data/commerce/comms/gaming providers (`AMZN`, `GOOGL`, `MSFT`, `NET`, `SNOW`, `CFLT`, `HUBS`, `DOCN`, `TEAM`, `MDB`, `SHOP`, `COIN`, `CRM`, `TWLO`) and recent 30-day CISA KEV advisories directly to impacted public tickers across 6 sectors. | InfraPulse live health + CISA KEV catalog |
 
 **Server Card:** https://quorumpulse.com/.well-known/mcp/markets-server-card.json
 
@@ -115,7 +115,7 @@ claude mcp add --transport http pulseguard https://quorumpulse.com/guard/mcp
 | :--- | :--- | :--- |
 | **`scan_payload_security`** | `<10ms` edge firewall scanning inbound text for indirect prompt injections, hidden Unicode controls, and markdown exfiltration traps—and outbound arguments for leaked AWS, Stripe, GitHub, LLM keys, PEMs, JWTs, and PII. | Transient edge execution (payloads never stored) |
 | **`compress_tool_catalog`** | Fast BM25 dynamic tool selector that filters up to 150 candidate MCP tool definitions down to top-K matches with exact token-reduction stats (typically **75%–92%** context savings). | Cuts MCP schema tax immediately |
-| **`check_loop_and_budget_guard`** | 60-second sliding-window runaway loop & call-budget circuit breaker joined live with InfraPulse's 32-provider outage monitor to short-circuit retries against down APIs. | SHA-256 hashed call fingerprints only |
+| **`check_loop_and_budget_guard`** | 60-second sliding-window runaway loop & call-budget circuit breaker joined live with InfraPulse's 50-provider outage monitor to short-circuit retries against down APIs. | SHA-256 hashed call fingerprints only |
 
 **Server Card:** https://quorumpulse.com/.well-known/mcp/guard-server-card.json
 
@@ -125,7 +125,7 @@ claude mcp add --transport http pulseguard https://quorumpulse.com/guard/mcp
 
 Every tool is also available over standard HTTPS REST (see [examples/smoke-test.sh](examples/smoke-test.sh) and https://quorumpulse.com/openapi.json):
 
-- `GET https://quorumpulse.com/api/v1/stack-health?category=ai` *(or `?category=all` for all 32 providers)*
+- `GET https://quorumpulse.com/api/v1/stack-health?category=ai` *(or `?category=all` for all 50 providers)*
 - `POST https://quorumpulse.com/api/v1/package-safety`
 - `GET https://quorumpulse.com/api/v1/diagnose-endpoint?target=cloudflare.com`
 - `GET https://quorumpulse.com/api/v1/llm-models?tier=coding`

@@ -2,13 +2,13 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.quorumpulse/marketpulse",
   "title": "MarketPulse MCP by QuorumPulse",
-  "description": "SEC EDGAR filings & 6 XBRL metrics (10k+ tickers), cached FRED/ECB macro & 32-provider catalysts.",
+  "description": "SEC EDGAR filings & 6 XBRL metrics (10k+ tickers), cached FRED/ECB macro & 50-provider catalysts.",
   "websiteUrl": "https://quorumpulse.com",
   "repository": {
     "url": "https://github.com/quorumpulse/mcp",
     "source": "github"
   },
-  "version": "0.5.1",
+  "version": "0.6.0",
   "remotes": [
     {
       "type": "streamable-http",
