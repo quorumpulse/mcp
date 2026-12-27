@@ -8,7 +8,7 @@
 
 - **Website & Live Edge Demos:** https://quorumpulse.com
 - **Live Backbone Status (32 Providers):** https://quorumpulse.com/status
-- **Pricing (€0 Free / €10 Prepaid Pack / €9 Indie / €29 Pro):** https://quorumpulse.com/pricing
+- **Pricing (€0 Free / €5 Starter Pack / €9 Indie / €29 Pro):** https://quorumpulse.com/pricing
 - **Agent Spec (`llms.txt`):** https://quorumpulse.com/llms.txt
 - **OpenAPI 3.1 Spec:** https://quorumpulse.com/openapi.json
 - **Contact & Support:** `hello@quorumpulse.com` / `support@quorumpulse.com`
@@ -120,8 +120,8 @@ Every tool is also available over standard HTTPS REST (see [examples/smoke-test.
 | Tier | Price | Quota |
 | :--- | :--- | :--- |
 | **Free Discovery** | **€0** *(no signup)* | Unlimited `tools/list` + **100 calls/day** per IP across all 10 tools |
-| **Prepaid Credits** | **€10 one-time** | **20,000 never-expiring calls** across all 3 MCP servers (no subscription) |
-| **Indie Developer** | **€9 / month** | **15,000 calls/month** across InfraPulse, MarketPulse & PulseGuard + instant Bearer API key |
+| **Starter Pack** | **€5 one-time** | **10,000 never-expiring calls** across all 3 MCP servers (no subscription) |
+| **Indie Developer** | **€9 / month** | **25,000 calls/month** across InfraPulse, MarketPulse & PulseGuard + instant Bearer API key |
 | **Pro & Team** | **€29 / month** | **150,000 calls/month** across all 3 MCP servers & REST APIs + priority edge routing & EU EUR invoices |
 
 Upgrade anytime at **https://quorumpulse.com/pricing**.
