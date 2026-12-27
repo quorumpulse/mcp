@@ -16,7 +16,7 @@
 
 ---
 
-## 1-Click IDE Install (Zero Login — 100 Free Calls/Day)
+## 1-Click IDE Install (Zero Login — 30 Free Calls/Day)
 
 | Server | Tools | Cursor | VS Code |
 | :--- | :--- | :---: | :---: |
@@ -55,7 +55,7 @@ claude mcp add --transport http pulseguard https://quorumpulse.com/guard/mcp
 ### n8n AI Agent (`MCP Client Tool` Node)
 - **Transport:** `HTTP Streamable`
 - **Endpoint URL:** `https://quorumpulse.com/mcp` *(or `/markets/mcp` or `/guard/mcp`)*
-- **Authentication:** None for Free Tier (100 calls/day) or Header `Authorization: Bearer sc_live_...`
+- **Authentication:** None for Free Tier (30 calls/day) or Header `Authorization: Bearer sc_live_...`
 
 ### Cline / Windsurf (`streamableHttp`)
 ```json
@@ -155,7 +155,7 @@ Every tool is also available over standard HTTPS REST (see [examples/smoke-test.
 
 | Tier | Price | Quota |
 | :--- | :--- | :--- |
-| **Free Discovery** | **€0** *(no signup)* | Unlimited `tools/list` + **100 calls/day** per IP across all 10 tools |
+| **Free Discovery** | **€0** *(no signup)* | Unlimited `tools/list` + **30 calls/day** per IP across all 10 tools |
 | **Starter Pack** | **€5 one-time** | **10,000 never-expiring calls** across all 3 MCP servers (no subscription) |
 | **Indie Developer** | **€9 / month** | **25,000 calls/month** across InfraPulse, MarketPulse & PulseGuard + instant Bearer API key |
 | **Pro & Team** | **€29 / month** | **150,000 calls/month** across all 3 MCP servers & REST APIs + priority edge routing & EU EUR invoices |
