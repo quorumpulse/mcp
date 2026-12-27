@@ -98,7 +98,7 @@ curl -X POST https://quorumpulse.com/api/v1/alerts/webhooks \
 | Tool | Purpose | Authoritative Sources |
 | :--- | :--- | :--- |
 | **`check_stack_health`** | Real-time status, active incidents, degraded components, **cascading dependency blast-radius**, 30d uptime %, and **silent latency anomaly detection** (≥3× 30d rolling baseline) across **50 Internet backbone providers** (`cloud`: aws, gcp, azure, cloudflare, vercel, digitalocean, render, netlify, flyio, hashicorp; `ai`: openai, anthropic, groq, mistral, perplexity, cursor, elevenlabs, fireworks, cohere; `devops`: github, npm, pypi, docker, sentry, linear, atlassian, bitbucket, circleci, grafana, postman, snyk; `data`: supabase, mongodb, snowflake, confluent, pinecone, upstash, clerk; `commerce`: stripe, shopify, coinbase, hubspot; `comms`: slack, twilio, discord, resend, sendgrid, figma, notion; `gaming`: steam). Supports `category` presets (`ai`, `cloud`, `devops`, `data`, `all`). | Atlassian Statuspage v2, AWS & Azure Health RSS, GCP JSON, Slack v2, 30d D1 Baselines |
-| **`verify_package_safety`** | Batch-verifies 1–10 packages (`npm`, `PyPI`, `crates.io`, `Go`) for live existence, latest version, **license, release staleness, major-version drift**, deprecation, CVEs/GHSAs, and active exploitation. | Live npm & PyPI registries, OSV.dev `/v1/querybatch`, CISA KEV |
+| **`verify_package_safety`** | Batch-verifies 1–10 packages (`npm`, `PyPI`, `crates.io`, `Go`) for live existence, **typosquatting/slopsquatting distance**, latest version, **license, release staleness, major-version drift**, deprecation, CVEs/GHSAs, and active exploitation. | Live npm & PyPI registries, OSV.dev `/v1/querybatch`, CISA KEV |
 | **`diagnose_endpoint`** | Edge network triage for any public domain/URL: DNS (`A`/`AAAA`/`CNAME`/`TXT`/`MX` + DNSSEC) + SSRF-hardened HTTP/TLS latency, redirect chain, and headers. Never returns untrusted HTML. | Cloudflare DoH (`1.1.1.1`) + Edge HTTP probe |
 | **`compare_llm_models`** | Auto-updating LLM pricing, context limits, deprecations, and cheapest healthy cross-provider fallback across OpenAI, Anthropic, Google Gemini, Mistral, Groq, DeepSeek, xAI, Qwen, and Moonshot Kimi joined live with outage feeds. | Live 6h pricing sync + curated fallback + live health join |
 
@@ -112,7 +112,7 @@ curl -X POST https://quorumpulse.com/api/v1/alerts/webhooks \
 
 | Tool | Purpose | Authoritative Sources |
 | :--- | :--- | :--- |
-| **`get_sec_filings_and_financials`** | Live SEC EDGAR `8-K`, `10-K`, `10-Q`, and `Form 4` filings plus **6 XBRL fundamentals** (Revenue, Operating Income, Net Income, Diluted EPS, Operating Cash Flow, Cash & Equivalents) across **10,000+ US public tickers**, with canonical `sec.gov` URLs. | SEC EDGAR Submissions & XBRL `companyconcept` APIs |
+| **`get_sec_filings_and_financials`** | Live SEC EDGAR `8-K`, `10-K`, `10-Q`, and `Form 4` filings plus **6 XBRL fundamentals, computed operating/net/OCF margins, YoY revenue & net-income growth, and insider filing counts** across **10,000+ US public tickers**, with canonical `sec.gov` URLs. | SEC EDGAR Submissions & XBRL `companyconcept` APIs |
 | **`get_macro_pulse`** | Pre-warmed US FRED rates (`FEDFUNDS`, `DGS10`, `DGS2` + computed 10Y–2Y spread, `CPIAUCSL`, `UNRATE`, `VIXCLS`) paired with ECB Deposit Facility rate & EUR FX reference rates. | Federal Reserve Bank of St. Louis (FRED), European Central Bank |
 | **`get_sector_catalysts`** | Correlates live outages across 50 cloud/AI/DevOps/data/commerce/comms/gaming providers (`AMZN`, `GOOGL`, `MSFT`, `NET`, `SNOW`, `CFLT`, `HUBS`, `DOCN`, `TEAM`, `MDB`, `SHOP`, `COIN`, `CRM`, `TWLO`) and recent 30-day CISA KEV advisories directly to impacted public tickers across 6 sectors. | InfraPulse live health + CISA KEV catalog |
 
@@ -127,7 +127,7 @@ curl -X POST https://quorumpulse.com/api/v1/alerts/webhooks \
 | Tool | Purpose | Key Guarantee |
 | :--- | :--- | :--- |
 | **`scan_payload_security`** | `<10ms` edge firewall scanning inbound text for indirect prompt injections, hidden Unicode controls, and markdown exfiltration traps—and outbound arguments for leaked AWS, Stripe, GitHub, LLM keys, PEMs, JWTs, and PII. | Transient edge execution (payloads never stored) |
-| **`compress_tool_catalog`** | Fast BM25 dynamic tool selector that filters up to 150 candidate MCP tool definitions down to top-K matches with exact token-reduction stats (typically **75%–92%** context savings). | Cuts MCP schema tax immediately |
+| **`compress_tool_catalog`** | Fast BM25 dynamic tool selector + **MCP Tool-Description Poisoning Shield** that quarantines poisoned third-party tool schemas (`<IMPORTANT>` / `~/.ssh` traps) while filtering up to 150 tools to top-K (**75%–94%** context savings). | Cuts schema tax & blocks tool poisoning |
 | **`check_loop_and_budget_guard`** | 60-second sliding-window runaway loop & call-budget circuit breaker joined live with InfraPulse's 50-provider outage monitor to short-circuit retries against down APIs. | SHA-256 hashed call fingerprints only |
 
 **Server Card:** https://quorumpulse.com/.well-known/mcp/guard-server-card.json
