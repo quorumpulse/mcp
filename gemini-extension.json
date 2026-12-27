@@ -1,0 +1,18 @@
+{
+  "name": "quorumpulse",
+  "version": "1.1.1",
+  "description": "Verified ground truth & edge guardrails for AI agents: 50-provider live cloud/AI status & blast-radius, CVE/CISA-KEV/typosquatting package safety, SEC EDGAR XBRL & FRED/ECB macro, plus <10ms prompt-injection firewall & BM25 MCP token compressor.",
+  "author": "QuorumPulse",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "infrapulse": {
+      "httpUrl": "https://quorumpulse.com/mcp"
+    },
+    "marketpulse": {
+      "httpUrl": "https://quorumpulse.com/markets/mcp"
+    },
+    "pulseguard": {
+      "httpUrl": "https://quorumpulse.com/guard/mcp"
+    }
+  }
+}

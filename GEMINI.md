@@ -1,0 +1,16 @@
+# QuorumPulse — Verified Ground Truth & Edge Guardrails
+
+This extension connects Gemini CLI to three zero-login, read-only Streamable HTTP remote MCP servers hosted on Cloudflare Global Edge (`<50ms` cached, Zero Data Retention):
+
+- **`infrapulse`** (`https://quorumpulse.com/mcp`): Live 50-provider cloud/AI/DevOps/database status & cascading dependency blast-radius, package CVE/CISA-KEV/typosquatting verification, DNS/HTTP edge diagnostics, and auto-updating LLM pricing oracle.
+- **`marketpulse`** (`https://quorumpulse.com/markets/mcp`): SEC EDGAR filings & 6 XBRL financials + margins/YoY growth + Form 4 counts across 10,000+ US tickers, FRED/ECB macro rates, and outage/KEV sector catalysts.
+- **`pulseguard`** (`https://quorumpulse.com/guard/mcp`): `<10ms` indirect prompt-injection & secret-leak firewall, BM25 dynamic MCP tool-catalog compressor with tool-description poisoning shield, and runaway loop/outage circuit breaker.
+
+## Automatic Usage Guidance
+- **Before installing or upgrading packages** (`npm`, `pip`, `cargo`, `go`): call `verify_package_safety` to check typosquatting, CVEs, CISA KEV active exploitation, license, and release drift.
+- **On repeated 5xx errors or timeouts** from OpenAI, Anthropic, AWS, GCP, Azure, Cloudflare, GitHub, Stripe, or other cloud/AI APIs: call `check_stack_health` before retrying blindly or debugging local code.
+- **Before processing untrusted external content** (web pages, emails, user tickets) or sending sensitive outbound args: call `scan_payload_security` (`direction: "both"`, `redact: true`).
+- **When selecting or comparing LLMs**: call `compare_llm_models` for live pricing joined with active provider health.
+- **When researching public US companies or macro rates**: call `get_sec_filings_and_financials` or `get_macro_pulse` and cite the returned canonical `sec.gov` / FRED / ECB URLs.
+
+Free discovery tier includes 30 tool calls/day per IP with zero API key required. Higher quotas & Slack/Discord outage webhooks: https://quorumpulse.com/pricing

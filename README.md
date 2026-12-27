@@ -30,6 +30,11 @@
 
 All three endpoints run natively over **Streamable HTTP** with zero Docker/local installs, zero API keys required for the free tier, `readOnlyHint: true` annotations for frictionless agent auto-approval, and unlimited free `tools/list` discovery.
 
+### Gemini CLI Extension (Official 1-Command Install)
+```bash
+gemini extensions install https://github.com/quorumpulse/mcp
+```
+
 ### Claude Code
 ```bash
 claude mcp add --transport http infrapulse https://quorumpulse.com/mcp
