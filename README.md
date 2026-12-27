@@ -7,7 +7,8 @@
 **Verified consensus ground truth and edge guardrails for AI agents—three ultra-lean, sub-50ms remote Model Context Protocol (MCP) servers with `readOnlyHint` annotations, built-in MCP Prompts, and zero login walls.**
 
 - **Website & Live Edge Demos:** https://quorumpulse.com
-- **Live Backbone Status (32 Providers):** https://quorumpulse.com/status
+- **Live Backbone Status (32 Providers) & Outage RSS:** https://quorumpulse.com/status · https://quorumpulse.com/status/feed.xml
+- **Privacy & Compliance:** EU-Built (Vilnius, EU) · Stateless Edge Execution · **Zero Data Retention (ZDR)** · Zero Tracking Cookies
 - **Pricing (€0 Free / €5 Starter Pack / €9 Indie / €29 Pro):** https://quorumpulse.com/pricing
 - **Agent Spec (`llms.txt`):** https://quorumpulse.com/llms.txt
 - **OpenAPI 3.1 Spec:** https://quorumpulse.com/openapi.json
@@ -51,6 +52,28 @@ claude mcp add --transport http pulseguard https://quorumpulse.com/guard/mcp
 }
 ```
 
+### n8n AI Agent (`MCP Client Tool` Node)
+- **Transport:** `HTTP Streamable`
+- **Endpoint URL:** `https://quorumpulse.com/mcp` *(or `/markets/mcp` or `/guard/mcp`)*
+- **Authentication:** None for Free Tier (100 calls/day) or Header `Authorization: Bearer sc_live_...`
+
+### Cline / Windsurf (`streamableHttp`)
+```json
+{
+  "mcpServers": {
+    "infrapulse": { "type": "streamableHttp", "url": "https://quorumpulse.com/mcp" },
+    "marketpulse": { "type": "streamableHttp", "url": "https://quorumpulse.com/markets/mcp" },
+    "pulseguard": { "type": "streamableHttp", "url": "https://quorumpulse.com/guard/mcp" }
+  }
+}
+```
+
+### Embed Live Provider Status Badges
+```markdown
+[![OpenAI Status](https://quorumpulse.com/status/openai/badge.svg)](https://quorumpulse.com/status/openai)
+[![Anthropic Status](https://quorumpulse.com/status/anthropic/badge.svg)](https://quorumpulse.com/status/anthropic)
+```
+
 *(With a QuorumPulse Indie or Pro API key, pass `"headers": { "Authorization": "Bearer sc_live_..." }` — one key unlocks all 3 MCP servers and all REST endpoints.)*
 
 ---
@@ -64,7 +87,7 @@ claude mcp add --transport http pulseguard https://quorumpulse.com/guard/mcp
 | **`check_stack_health`** | Real-time status, active incidents, degraded components, blast radius, 30d uptime %, and **silent latency anomaly detection** (≥3× 30d rolling baseline) across **32 Internet backbone providers** (`cloud`: aws, gcp, azure, cloudflare, vercel, digitalocean, render, netlify; `ai`: openai, anthropic, groq, mistral, perplexity, cursor, elevenlabs, fireworks; `devops`: github, npm, pypi, docker, sentry, linear, atlassian; `data`: supabase, mongodb; `commerce`: stripe, shopify, coinbase; `comms`: slack, twilio, discord; `gaming`: steam). Supports `category` presets (`ai`, `cloud`, `devops`, `all`). | Atlassian Statuspage v2, AWS & Azure Health RSS, GCP JSON, Slack v2, 30d D1 Baselines |
 | **`verify_package_safety`** | Batch-verifies 1–10 packages (`npm`, `PyPI`, `crates.io`, `Go`) for live existence, latest version, deprecation, CVEs/GHSAs, and active exploitation. | Live npm & PyPI registries, OSV.dev `/v1/querybatch`, CISA KEV |
 | **`diagnose_endpoint`** | Edge network triage for any public domain/URL: DNS (`A`/`AAAA`/`CNAME`/`TXT`/`MX` + DNSSEC) + SSRF-hardened HTTP/TLS latency, redirect chain, and headers. Never returns untrusted HTML. | Cloudflare DoH (`1.1.1.1`) + Edge HTTP probe |
-| **`compare_llm_models`** | Auto-updating LLM pricing, context limits, deprecations, and cheapest healthy cross-provider fallback across OpenAI, Anthropic, Google Gemini, Mistral, Groq, DeepSeek, and xAI joined live with outage feeds. | Live 6h pricing sync + curated fallback + live health join |
+| **`compare_llm_models`** | Auto-updating LLM pricing, context limits, deprecations, and cheapest healthy cross-provider fallback across OpenAI, Anthropic, Google Gemini, Mistral, Groq, DeepSeek, xAI, Qwen, and Moonshot Kimi joined live with outage feeds. | Live 6h pricing sync + curated fallback + live health join |
 
 **Server Card:** https://quorumpulse.com/.well-known/mcp/server-card.json
 
