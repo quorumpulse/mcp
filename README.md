@@ -7,6 +7,8 @@
 **Verified consensus ground truth and edge guardrails for AI agents—three ultra-lean, sub-50ms remote Model Context Protocol (MCP) servers with `readOnlyHint` annotations, built-in MCP Prompts, and zero login walls.**
 
 - **Website & Live Edge Demos:** https://quorumpulse.com
+- **Live AI & Cloud Reliability Leaderboard:** https://quorumpulse.com/benchmarks *(HTML + JSON)*
+- **Interactive MCP Tool Bloat & Poisoning Grader:** https://quorumpulse.com/audit *(free `<5ms` edge audit)*
 - **Live Backbone Status (50 Providers) & Outage RSS:** https://quorumpulse.com/status · https://quorumpulse.com/status/feed.xml
 - **Privacy & Compliance:** EU-Built (Vilnius, EU) · Stateless Edge Execution · **Zero Data Retention (ZDR)** · Zero Tracking Cookies
 - **Pricing (€0 Free / €5 Starter Pack / €9 Indie / €29 Pro):** https://quorumpulse.com/pricing
