@@ -7,7 +7,8 @@
 **Verified consensus ground truth and edge guardrails for AI agents—three ultra-lean, sub-50ms remote Model Context Protocol (MCP) servers with `readOnlyHint` annotations, built-in MCP Prompts, and zero login walls.**
 
 - **Website & Live Edge Demos:** https://quorumpulse.com
-- **Pricing (€0 Free / €9 Indie / €29 Pro):** https://quorumpulse.com/pricing
+- **Live Backbone Status (32 Providers):** https://quorumpulse.com/status
+- **Pricing (€0 Free / €10 Prepaid Pack / €9 Indie / €29 Pro):** https://quorumpulse.com/pricing
 - **Agent Spec (`llms.txt`):** https://quorumpulse.com/llms.txt
 - **OpenAPI 3.1 Spec:** https://quorumpulse.com/openapi.json
 - **Contact & Support:** `hello@quorumpulse.com` / `support@quorumpulse.com`
@@ -60,7 +61,7 @@ claude mcp add --transport http pulseguard https://quorumpulse.com/guard/mcp
 
 | Tool | Purpose | Authoritative Sources |
 | :--- | :--- | :--- |
-| **`check_stack_health`** | Real-time status, active incidents, degraded components, blast radius, and 30d uptime % across **24 Internet backbone providers** (`cloud`: aws, gcp, azure, cloudflare, vercel; `ai`: openai, anthropic, groq, mistral, perplexity; `devops`: github, npm, pypi, docker, sentry; `data`: supabase, mongodb; `commerce`: stripe, shopify, coinbase; `comms`: slack, twilio, discord; `gaming`: steam). Supports `category` presets (`ai`, `cloud`, `devops`, `all`). | Atlassian Statuspage v2, AWS & Azure Health RSS, GCP JSON, Slack v2, Edge Probes |
+| **`check_stack_health`** | Real-time status, active incidents, degraded components, blast radius, and 30d uptime % across **32 Internet backbone providers** (`cloud`: aws, gcp, azure, cloudflare, vercel, digitalocean, render, netlify; `ai`: openai, anthropic, groq, mistral, perplexity, cursor, elevenlabs, fireworks; `devops`: github, npm, pypi, docker, sentry, linear, atlassian; `data`: supabase, mongodb; `commerce`: stripe, shopify, coinbase; `comms`: slack, twilio, discord; `gaming`: steam). Supports `category` presets (`ai`, `cloud`, `devops`, `all`). | Atlassian Statuspage v2, AWS & Azure Health RSS, GCP JSON, Slack v2, Edge Probes |
 | **`verify_package_safety`** | Batch-verifies 1–10 packages (`npm`, `PyPI`, `crates.io`, `Go`) for live existence, latest version, deprecation, CVEs/GHSAs, and active exploitation. | Live npm & PyPI registries, OSV.dev `/v1/querybatch`, CISA KEV |
 | **`diagnose_endpoint`** | Edge network triage for any public domain/URL: DNS (`A`/`AAAA`/`CNAME`/`TXT`/`MX` + DNSSEC) + SSRF-hardened HTTP/TLS latency, redirect chain, and headers. Never returns untrusted HTML. | Cloudflare DoH (`1.1.1.1`) + Edge HTTP probe |
 | **`compare_llm_models`** | Read-only pricing, context limits, deprecations, and cheapest healthy cross-provider fallback across OpenAI, Anthropic, Google Gemini, Mistral, Groq, and DeepSeek joined live with outage feeds. | Curated versioned catalog + live health join |
@@ -119,6 +120,7 @@ Every tool is also available over standard HTTPS REST (see [examples/smoke-test.
 | Tier | Price | Quota |
 | :--- | :--- | :--- |
 | **Free Discovery** | **€0** *(no signup)* | Unlimited `tools/list` + **100 calls/day** per IP across all 10 tools |
+| **Prepaid Credits** | **€10 one-time** | **20,000 never-expiring calls** across all 3 MCP servers (no subscription) |
 | **Indie Developer** | **€9 / month** | **15,000 calls/month** across InfraPulse, MarketPulse & PulseGuard + instant Bearer API key |
 | **Pro & Team** | **€29 / month** | **150,000 calls/month** across all 3 MCP servers & REST APIs + priority edge routing & EU EUR invoices |
 

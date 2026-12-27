@@ -2,13 +2,13 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.quorumpulse/infrapulse",
   "title": "InfraPulse MCP by QuorumPulse",
-  "description": "24-provider cloud/AI/registry status & 30d uptime, CVE/KEV checks, DNS/HTTP triage & LLM pricing.",
+  "description": "32-provider cloud/AI/registry status & 30d uptime, CVE/KEV checks, DNS/HTTP triage & LLM pricing.",
   "websiteUrl": "https://quorumpulse.com",
   "repository": {
     "url": "https://github.com/quorumpulse/mcp",
     "source": "github"
   },
-  "version": "0.3.1",
+  "version": "0.4.0",
   "remotes": [
     {
       "type": "streamable-http",
