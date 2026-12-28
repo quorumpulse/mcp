@@ -13,6 +13,7 @@
 - **Privacy & Compliance:** EU-Built (Vilnius, EU) · Stateless Edge Execution · **Zero Data Retention (ZDR)** · Zero Tracking Cookies
 - **Pricing (€0 Free / €5 Starter Pack / €9 Indie / €29 Pro):** https://quorumpulse.com/pricing
 - **Agent Spec (`llms.txt`) & Autopilot Rules:** https://quorumpulse.com/llms.txt · https://quorumpulse.com/agent-rules.md
+- **Interactive MCP Apps (`SEP-1865`) & WebMCP:** Built-in `ui://` interactive cards in Antigravity, Claude & Cursor (`check_stack_health`, `get_sec_filings_and_financials`, `compress_tool_catalog`) + progressive `navigator.modelContext` WebMCP tool registration on `quorumpulse.com`
 - **OpenAPI 3.1 Spec:** https://quorumpulse.com/openapi.json
 - **Contact & Support:** `hello@quorumpulse.com` / `support@quorumpulse.com`
 
