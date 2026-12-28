@@ -1,0 +1,196 @@
+{
+  "name": "QuorumPulse — Auto-Failover AI Agent & Outage Alert (HTTP Streamable MCP)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 15
+            }
+          ]
+        }
+      },
+      "id": "qp-schedule-1",
+      "name": "Every 15 Minutes",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        180,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://quorumpulse.com/api/v1/stack-health?category=ai",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $env.QUORUMPULSE_API_KEY ? 'Bearer ' + $env.QUORUMPULSE_API_KEY : '' }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 8000
+        }
+      },
+      "id": "qp-health-2",
+      "name": "Check Live AI Stack Health",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        420,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-outage",
+              "leftValue": "={{ $json.overall_status }}",
+              "rightValue": "operational",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "qp-if-3",
+      "name": "Any AI Outage or Degradation?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        660,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://quorumpulse.com/api/v1/llm-models?tier=coding&only_healthy_providers=true",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $env.QUORUMPULSE_API_KEY ? 'Bearer ' + $env.QUORUMPULSE_API_KEY : '' }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 8000
+        }
+      },
+      "id": "qp-fallback-4",
+      "name": "Pick Cheapest Healthy Fallback LLM",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        920,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.SLACK_WEBHOOK_URL }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: \"⚠️ QuorumPulse AI Stack Alert: \" + $(\"Check Live AI Stack Health\").item.json.overall_status.toUpperCase() + \" — Auto-routing to healthy fallback: \" + $json.recommended_model.provider + \"/\" + $json.recommended_model.id + \" ($\" + $json.recommended_model.blended_cost_per_1m + \"/1M). Live board: https://quorumpulse.com/benchmarks\" }) }}",
+        "options": {}
+      },
+      "id": "qp-slack-5",
+      "name": "Notify Slack / Discord Webhook",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1180,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "sseEndpoint": "https://quorumpulse.com/mcp",
+        "transport": "httpStreamable",
+        "authentication": "none"
+      },
+      "id": "qp-mcp-tool-6",
+      "name": "QuorumPulse InfraPulse MCP Tool",
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "typeVersion": 1,
+      "position": [
+        420,
+        500
+      ]
+    }
+  ],
+  "connections": {
+    "Every 15 Minutes": {
+      "main": [
+        [
+          {
+            "node": "Check Live AI Stack Health",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Live AI Stack Health": {
+      "main": [
+        [
+          {
+            "node": "Any AI Outage or Degradation?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Any AI Outage or Degradation?": {
+      "main": [
+        [
+          {
+            "node": "Pick Cheapest Healthy Fallback LLM",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Pick Cheapest Healthy Fallback LLM": {
+      "main": [
+        [
+          {
+            "node": "Notify Slack / Discord Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "quorumPulseUrl": "https://quorumpulse.com/templates"
+  }
+}

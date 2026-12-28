@@ -9,6 +9,7 @@
 - **Website & Live Edge Demos:** https://quorumpulse.com
 - **Live AI & Cloud Reliability Leaderboard:** https://quorumpulse.com/benchmarks *(HTML + JSON)*
 - **Interactive MCP Tool Bloat & Poisoning Grader:** https://quorumpulse.com/audit *(free `<5ms` edge audit)*
+- **Import-Ready n8n & CI Templates (HTTP Streamable MCP):** https://quorumpulse.com/templates
 - **Live Backbone Status (50 Providers) & Outage RSS:** https://quorumpulse.com/status · https://quorumpulse.com/status/feed.xml
 - **Privacy & Compliance:** EU-Built (Vilnius, EU) · Stateless Edge Execution · **Zero Data Retention (ZDR)** · Zero Tracking Cookies
 - **Pricing (€0 Free / €5 Starter Pack / €9 Indie / €29 Pro):** https://quorumpulse.com/pricing
@@ -141,13 +142,14 @@ curl -X POST https://quorumpulse.com/api/v1/alerts/webhooks \
 
 ## 3. PulseGuard MCP (`https://quorumpulse.com/guard/mcp` · alias `https://gw.quorumpulse.com/mcp`)
 
-*3 deterministic edge guardrail & token-optimization tools + 1 workflow prompt (`guard_untrusted_tool_output`).*
+*4 deterministic edge guardrail, safe web reader & token-optimization tools + 1 workflow prompt (`guard_untrusted_tool_output`).*
 
 | Tool | Purpose | Key Guarantee |
 | :--- | :--- | :--- |
 | **`scan_payload_security`** | `<10ms` edge firewall scanning inbound text for indirect prompt injections, hidden Unicode controls, and markdown exfiltration traps—and outbound arguments for leaked AWS, Stripe, GitHub, LLM keys, PEMs, JWTs, and PII. | Transient edge execution (payloads never stored) |
 | **`compress_tool_catalog`** | Fast BM25 dynamic tool selector + **MCP Tool-Description Poisoning Shield** that quarantines poisoned third-party tool schemas (`<IMPORTANT>` / `~/.ssh` traps) while filtering up to 150 tools to top-K (**75%–94%** context savings). | Cuts schema tax & blocks tool poisoning |
 | **`check_loop_and_budget_guard`** | 60-second sliding-window runaway loop & call-budget circuit breaker joined live with InfraPulse's 50-provider outage monitor to short-circuit retries against down APIs. | SHA-256 hashed call fingerprints only |
+| **`fetch_clean_page`** | SSRF-hardened Web-to-Markdown edge reader with built-in PulseGuard prompt-injection firewall—strips scripts, nav chrome, and hidden HTML traps while returning clean Markdown + exact token savings vs raw HTML. | Zero Data Retention + SSRF & DoH DNS protection |
 
 **Server Card:** https://quorumpulse.com/.well-known/mcp/guard-server-card.json
 
@@ -167,6 +169,7 @@ Every tool is also available over standard HTTPS REST (see [examples/smoke-test.
 - `POST https://quorumpulse.com/api/v1/guard/scan`
 - `POST https://quorumpulse.com/api/v1/guard/compress`
 - `POST https://quorumpulse.com/api/v1/guard/loop-check`
+- `POST https://quorumpulse.com/api/v1/guard/read` *(Injection-scrubbed Web-to-Markdown edge reader)*
 
 ---
 
@@ -174,7 +177,7 @@ Every tool is also available over standard HTTPS REST (see [examples/smoke-test.
 
 | Tier | Price | Quota |
 | :--- | :--- | :--- |
-| **Free Discovery** | **€0** *(no signup)* | Unlimited `tools/list` + **30 calls/day** per IP across all 10 tools |
+| **Free Discovery** | **€0** *(no signup)* | Unlimited `tools/list` + **30 calls/day** per IP across all 11 tools |
 | **Starter Pack** | **€5 one-time** | **10,000 never-expiring calls** across all 3 MCP servers (no subscription) |
 | **Indie Developer** | **€9 / month** | **25,000 calls/month** across InfraPulse, MarketPulse & PulseGuard + instant Bearer API key |
 | **Pro & Team** | **€29 / month** | **150,000 calls/month** across all 3 MCP servers & REST APIs + priority edge routing & EU EUR invoices |

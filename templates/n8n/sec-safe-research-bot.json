@@ -1,0 +1,164 @@
+{
+  "name": "QuorumPulse — Safe Web Research & SEC Earnings Brief Bot (MCP + PulseGuard Reader)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "qp-manual-1",
+      "name": "Trigger Brief (Manual / Webhook)",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        180,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://quorumpulse.com/api/v1/markets/sec?ticker=NVDA&include_financials=true&limit=5",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $env.QUORUMPULSE_API_KEY ? 'Bearer ' + $env.QUORUMPULSE_API_KEY : '' }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "qp-sec-2",
+      "name": "Fetch SEC EDGAR XBRL & Filings",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://quorumpulse.com/api/v1/guard/read",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $env.QUORUMPULSE_API_KEY ? 'Bearer ' + $env.QUORUMPULSE_API_KEY : '' }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ url: $json.filings?.[0]?.canonical_url || \"https://quorumpulse.com/benchmarks\", max_chars: 10000 }) }}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "qp-reader-3",
+      "name": "PulseGuard Safe Markdown Reader",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://quorumpulse.com/api/v1/markets/macro",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $env.QUORUMPULSE_API_KEY ? 'Bearer ' + $env.QUORUMPULSE_API_KEY : '' }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 8000
+        }
+      },
+      "id": "qp-macro-4",
+      "name": "Fetch FRED & ECB Macro Context",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "sseEndpoint": "https://quorumpulse.com/markets/mcp",
+        "transport": "httpStreamable",
+        "authentication": "none"
+      },
+      "id": "qp-markets-mcp-5",
+      "name": "MarketPulse HTTP Streamable MCP",
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "typeVersion": 1,
+      "position": [
+        720,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "sseEndpoint": "https://quorumpulse.com/guard/mcp",
+        "transport": "httpStreamable",
+        "authentication": "none"
+      },
+      "id": "qp-guard-mcp-6",
+      "name": "PulseGuard HTTP Streamable MCP",
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "typeVersion": 1,
+      "position": [
+        980,
+        380
+      ]
+    }
+  ],
+  "connections": {
+    "Trigger Brief (Manual / Webhook)": {
+      "main": [
+        [
+          {
+            "node": "Fetch SEC EDGAR XBRL & Filings",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Fetch FRED & ECB Macro Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch SEC EDGAR XBRL & Filings": {
+      "main": [
+        [
+          {
+            "node": "PulseGuard Safe Markdown Reader",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "quorumPulseUrl": "https://quorumpulse.com/templates"
+  }
+}
