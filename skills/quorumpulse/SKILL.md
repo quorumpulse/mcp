@@ -27,6 +27,8 @@ Use QuorumPulse's hosted Streamable HTTP MCP servers whenever a task needs live 
 ### 2. Verified Financial & Macro Research (`marketpulse`)
 - **Public US company filings or fundamentals**:
   - Call `get_sec_filings_and_financials` with the ticker symbol and cite the returned canonical `sec.gov` URLs.
+- **Side-by-side peer company financial comparisons (2–5 US tickers)**:
+  - Call `compare_sec_companies` (e.g. `["NVDA", "AMD", "AVGO"]`) for normalized margins, YoY revenue growth, cash flow, and metric leaders.
 - **US/EU interest rates, CPI, unemployment, VIX, or EUR FX**:
   - Call `get_macro_pulse` and cite the returned FRED/ECB source links.
 - **Mapping active cloud outages or recent CISA KEV advisories to public tickers**:
@@ -39,3 +41,5 @@ Use QuorumPulse's hosted Streamable HTTP MCP servers whenever a task needs live 
   - Call `compress_tool_catalog` to filter to the top-K relevant tools for the current query and quarantine any poisoned tool descriptions.
 - **Preventing runaway retry loops**:
   - Call `check_loop_and_budget_guard` to short-circuit repeated calls or calls targeting an active provider outage.
+- **Reading external webpages cleanly without HTML bloat or prompt injections**:
+  - Call `fetch_clean_page` to convert any public URL into compact, injection-scrubbed Markdown.
