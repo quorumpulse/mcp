@@ -8,7 +8,9 @@
 
 - **Website & Live Edge Demos:** https://quorumpulse.com
 - **Live AI & Cloud Reliability Leaderboard:** https://quorumpulse.com/benchmarks *(HTML + JSON)*
-- **Interactive MCP Tool Bloat & Poisoning Grader:** https://quorumpulse.com/audit *(free `<5ms` edge audit)*
+- **Live Head-to-Head Provider Comparisons:** https://quorumpulse.com/compare *(18 live AI & cloud matchups)*
+- **Interactive MCP Tool Bloat & Poisoning Grader:** https://quorumpulse.com/audit *(free edge audit)*
+- **Interactive Safe Web-to-Markdown Edge Reader:** https://quorumpulse.com/reader *(prompt-injection-scrubbed)*
 - **Import-Ready n8n & CI Templates (HTTP Streamable MCP):** https://quorumpulse.com/templates
 - **Live Backbone Status (50 Providers) & Outage RSS:** https://quorumpulse.com/status · https://quorumpulse.com/status/feed.xml
 - **Privacy & Compliance:** EU-Built (Vilnius, EU) · Stateless Edge Execution · **Zero Data Retention (ZDR)** · Zero Tracking Cookies
@@ -135,6 +137,7 @@ curl -X POST https://quorumpulse.com/api/v1/alerts/webhooks \
 | **`get_sec_filings_and_financials`** | Live SEC EDGAR `8-K`, `10-K`, `10-Q`, and `Form 4` filings plus **6 XBRL fundamentals, computed operating/net/OCF margins, YoY revenue & net-income growth, and insider filing counts** across **10,000+ US public tickers**, with canonical `sec.gov` URLs. | SEC EDGAR Submissions & XBRL `companyconcept` APIs |
 | **`get_macro_pulse`** | Pre-warmed US FRED rates (`FEDFUNDS`, `DGS10`, `DGS2` + computed 10Y–2Y spread, `CPIAUCSL`, `UNRATE`, `VIXCLS`) paired with ECB Deposit Facility rate & EUR FX reference rates. | Federal Reserve Bank of St. Louis (FRED), European Central Bank |
 | **`get_sector_catalysts`** | Correlates live outages across 50 cloud/AI/DevOps/data/commerce/comms/gaming providers (`AMZN`, `GOOGL`, `MSFT`, `NET`, `SNOW`, `CFLT`, `HUBS`, `DOCN`, `TEAM`, `MDB`, `SHOP`, `COIN`, `CRM`, `TWLO`) and recent 30-day CISA KEV advisories directly to impacted public tickers across 6 sectors. | InfraPulse live health + CISA KEV catalog |
+| **`compare_sec_companies`** | Side-by-side SEC EDGAR XBRL comparison across 2–5 US public tickers in one call (Revenue, Operating/Net Margins, YoY growth, Cash Flow, Diluted EPS, Form 4 insiders & metric leaders). | Official SEC EDGAR XBRL |
 
 **Server Card:** https://quorumpulse.com/.well-known/mcp/markets-server-card.json
 
@@ -166,10 +169,13 @@ Every tool is also available over standard HTTPS REST (see [examples/smoke-test.
 - `GET https://quorumpulse.com/api/v1/markets/sec?ticker=NVDA`
 - `GET https://quorumpulse.com/api/v1/markets/macro`
 - `GET https://quorumpulse.com/api/v1/markets/catalysts`
+- `GET https://quorumpulse.com/api/v1/markets/compare?tickers=NVDA,AMD,AVGO`
 - `POST https://quorumpulse.com/api/v1/guard/scan`
 - `POST https://quorumpulse.com/api/v1/guard/compress`
 - `POST https://quorumpulse.com/api/v1/guard/loop-check`
 - `POST https://quorumpulse.com/api/v1/guard/read` *(Injection-scrubbed Web-to-Markdown edge reader)*
+- `POST https://quorumpulse.com/api/v1/monitors` *(Paid Bearer key: Custom API monitoring + upstream outage correlation)*
+- `GET https://quorumpulse.com/api/v1/account/usage` *(Paid Bearer key: Live quota & active monitor summary)*
 
 ---
 
@@ -177,10 +183,10 @@ Every tool is also available over standard HTTPS REST (see [examples/smoke-test.
 
 | Tier | Price | Quota |
 | :--- | :--- | :--- |
-| **Free Discovery** | **€0** *(no signup)* | Unlimited `tools/list` + **30 calls/day** per IP across all 11 tools |
-| **Starter Pack** | **€5 one-time** | **10,000 never-expiring calls** across all 3 MCP servers (no subscription) |
-| **Indie Developer** | **€9 / month** | **25,000 calls/month** across InfraPulse, MarketPulse & PulseGuard + instant Bearer API key |
-| **Pro & Team** | **€29 / month** | **150,000 calls/month** across all 3 MCP servers & REST APIs + priority edge routing & EU EUR invoices |
+| **Free Discovery** | **€0** *(no signup)* | Unlimited `tools/list` + **30 calls/day** per IP across all 12 tools |
+| **Starter Pack** | **€5 one-time** | **10,000 never-expiring calls** + **2 Custom API Monitors** + **3 Outage Webhooks** + 5-ticker SEC compare |
+| **Indie Developer** | **€9 / month** | **25,000 calls/month** + **5 Custom API Monitors** + **5 Outage Webhooks** + instant Bearer key |
+| **Pro & Team** | **€29 / month** | **150,000 calls/month** + **15 Custom API Monitors** + **10 Outage Webhooks** + priority edge & EU EUR invoices |
 
 Upgrade anytime at **https://quorumpulse.com/pricing**.
 
