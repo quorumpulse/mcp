@@ -8,11 +8,12 @@
 
 - **Website & Live Edge Demos:** https://quorumpulse.com
 - **Live AI & Cloud Reliability Leaderboard:** https://quorumpulse.com/benchmarks *(HTML + JSON)*
-- **Live Head-to-Head Provider Comparisons:** https://quorumpulse.com/compare *(18 live AI & cloud matchups)*
+- **Live Head-to-Head Provider Comparisons:** https://quorumpulse.com/compare *(22 curated + 1,540 dynamic 56×56 AI & cloud matchups, e.g. `/compare/openai-vs-deepseek`)*
+- **5-Engine Universal Alert Hub (Free Slack/Discord/n8n):** https://quorumpulse.com/#free-alert *(Outages & Honesty Gaps, Remote MCP Rug-Pull Watchdog, LLM Price Drops, SEC 8-K/Form 4, CISA KEV)*
 - **Interactive MCP Tool Bloat & Poisoning Grader:** https://quorumpulse.com/audit *(free edge audit)*
 - **Interactive Safe Web-to-Markdown Edge Reader:** https://quorumpulse.com/reader *(prompt-injection-scrubbed)*
 - **Import-Ready n8n & CI Templates (HTTP Streamable MCP):** https://quorumpulse.com/templates
-- **Live Backbone Status (50 Providers) & Outage RSS:** https://quorumpulse.com/status · https://quorumpulse.com/status/feed.xml
+- **Live Backbone Status (56 Providers) & Outage RSS:** https://quorumpulse.com/status · https://quorumpulse.com/status/feed.xml
 - **Privacy & Compliance:** EU-Built (Vilnius, EU) · Stateless Edge Execution · **Zero Data Retention (ZDR)** · Zero Tracking Cookies
 - **Pricing (€0 Free / €5 Starter Pack / €9 Indie / €29 Pro):** https://quorumpulse.com/pricing
 - **Agent Spec (`llms.txt`) & Autopilot Rules:** https://quorumpulse.com/llms.txt · https://quorumpulse.com/agent-rules.md
@@ -26,7 +27,7 @@
 
 | Server | Tools | Cursor | VS Code |
 | :--- | :--- | :---: | :---: |
-| **InfraPulse** (`https://quorumpulse.com/mcp`) | 50-provider status + blast-radius + latency anomalies, CVE/KEV, DNS/HTTP, live LLM oracle | [![Add to Cursor](https://img.shields.io/badge/Cursor-Install_InfraPulse-0ea5e9?style=flat-square)](https://cursor.com/en/install-mcp?name=infrapulse&config=eyJ0eXBlIjoiaHR0cCIsInVybCI6Imh0dHBzOi8vcXVvcnVtcHVsc2UuY29tL21jcCJ9) | [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_InfraPulse-007acc?style=flat-square)](https://vscode.dev/redirect/mcp/install?name=infrapulse&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fquorumpulse.com%2Fmcp%22%7D) |
+| **InfraPulse** (`https://quorumpulse.com/mcp`) | 56-provider status (incl. DeepSeek, NVIDIA NIM, Qwen, Moonshot, Meta, Z.ai) + 14 Honesty Probes, CVE/KEV, DNS/HTTP, live LLM oracle | [![Add to Cursor](https://img.shields.io/badge/Cursor-Install_InfraPulse-0ea5e9?style=flat-square)](https://cursor.com/en/install-mcp?name=infrapulse&config=eyJ0eXBlIjoiaHR0cCIsInVybCI6Imh0dHBzOi8vcXVvcnVtcHVsc2UuY29tL21jcCJ9) | [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_InfraPulse-007acc?style=flat-square)](https://vscode.dev/redirect/mcp/install?name=infrapulse&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fquorumpulse.com%2Fmcp%22%7D) |
 | **MarketPulse** (`https://quorumpulse.com/markets/mcp`) | SEC EDGAR XBRL (10k+ tickers), FRED/ECB macro, catalysts | [![Add to Cursor](https://img.shields.io/badge/Cursor-Install_MarketPulse-8b5cf6?style=flat-square)](https://cursor.com/en/install-mcp?name=marketpulse&config=eyJ0eXBlIjoiaHR0cCIsInVybCI6Imh0dHBzOi8vcXVvcnVtcHVsc2UuY29tL21hcmtldHMvbWNwIn0%3D) | [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_MarketPulse-007acc?style=flat-square)](https://vscode.dev/redirect/mcp/install?name=marketpulse&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fquorumpulse.com%2Fmarkets%2Fmcp%22%7D) |
 | **PulseGuard** (`https://quorumpulse.com/guard/mcp`) | `<10ms` prompt-injection firewall, BM25 compressor, loop-breaker | [![Add to Cursor](https://img.shields.io/badge/Cursor-Install_PulseGuard-10b981?style=flat-square)](https://cursor.com/en/install-mcp?name=pulseguard&config=eyJ0eXBlIjoiaHR0cCIsInVybCI6Imh0dHBzOi8vcXVvcnVtcHVsc2UuY29tL2d1YXJkL21jcCJ9) | [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_PulseGuard-007acc?style=flat-square)](https://vscode.dev/redirect/mcp/install?name=pulseguard&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fquorumpulse.com%2Fguard%2Fmcp%22%7D) |
 
