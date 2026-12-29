@@ -1,8 +1,8 @@
 {
   "name": "quorumpulse",
   "displayName": "QuorumPulse (InfraPulse, MarketPulse & PulseGuard)",
-  "version": "1.1.1",
-  "description": "Zero-login remote Streamable HTTP MCP servers & agent guardrails on Cloudflare Global Edge (<50ms cached, Zero Data Retention): 50-provider live cloud/AI status & blast-radius, CVE/CISA-KEV/typosquatting package safety, SEC EDGAR XBRL & FRED/ECB macro, plus <10ms prompt-injection firewall & BM25 MCP token compressor.",
+  "version": "2.2.1",
+  "description": "Zero-login remote Streamable HTTP MCP servers & agent guardrails on Cloudflare Global Edge (<50ms cached, Zero Data Retention): 56-provider live cloud/AI status & 14 API Honesty Probes, CVE/CISA-KEV/typosquatting package safety, SEC EDGAR XBRL & FRED/ECB macro, plus <10ms prompt-injection firewall, safe web reader & BM25 MCP token compressor.",
   "author": {
     "name": "QuorumPulse",
     "email": "support@quorumpulse.com",

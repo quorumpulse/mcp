@@ -1,0 +1,11 @@
+description = "Verify package safety (CVE, CISA KEV, slopsquatting) or scan untrusted URLs/text via QuorumPulse InfraPulse & PulseGuard."
+prompt = """
+Inspect the target argument using QuorumPulse's security tools:
+
+Target argument: "{{args}}"
+- If the argument looks like a URL (`http://` or `https://`): call `fetch_clean_page` on `pulseguard` to retrieve clean, prompt-injection-scrubbed Markdown and report any stripped injection traps or token savings.
+- If the argument looks like package names (e.g. `npm:next`, `pypi:litellm`, or space/comma-separated dependencies) or is empty (in which case inspect the project's `package.json` / `requirements.txt` / `pyproject.toml` top dependencies): call `verify_package_safety` on `infrapulse` to check existence, slopsquatting/typosquatting risk, CVEs, CISA KEV active exploitation, license, and major-version drift.
+- Otherwise treat the text as untrusted input and call `scan_payload_security` (`direction: "both"`, `redact: true`) on `pulseguard`.
+
+Return a concise security verdict with actionable remediation steps.
+"""

@@ -1,0 +1,11 @@
+description = "Check live 56-provider cloud/AI stack health, Honesty Gaps, P95 latency & cascading blast-radius via QuorumPulse InfraPulse."
+prompt = """
+Call the `check_stack_health` tool on the `infrapulse` MCP server to inspect live operational status, 30-day availability, P95 latency, cascading dependency blast-radius, and silent API Honesty Gaps.
+
+Target argument: "{{args}}"
+- If the target argument is empty, inspect `category: "ai"` and highlight any degraded providers, active incidents, or Honesty Gaps across all checked services.
+- If the target argument matches a category (`cloud`, `ai`, `devops`, `data`, `commerce`, `comms`, `gaming`, `all`), pass `category`.
+- Otherwise parse comma- or space-separated provider slugs (e.g. `openai`, `anthropic`, `deepseek`, `nvidia`, `aws`, `cloudflare`, `stripe`, `github`) and pass `providers`.
+
+Summarize clearly in a compact table: Status, 30d Uptime, P95 Latency, Active Incidents / Honesty Gap, and a concrete failover recommendation if anything is degraded.
+"""

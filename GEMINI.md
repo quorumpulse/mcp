@@ -2,9 +2,14 @@
 
 This extension connects Gemini CLI to three zero-login, read-only Streamable HTTP remote MCP servers hosted on Cloudflare Global Edge (`<50ms` cached, Zero Data Retention):
 
-- **`infrapulse`** (`https://quorumpulse.com/mcp`): Live 50-provider cloud/AI/DevOps/database status & cascading dependency blast-radius, package CVE/CISA-KEV/typosquatting verification, DNS/HTTP edge diagnostics, and auto-updating LLM pricing oracle.
-- **`marketpulse`** (`https://quorumpulse.com/markets/mcp`): SEC EDGAR filings & 6 XBRL financials + margins/YoY growth + Form 4 counts across 10,000+ US tickers, multi-ticker peer comparisons (`compare_sec_companies`), FRED/ECB macro rates, and outage/KEV sector catalysts.
+- **`infrapulse`** (`https://quorumpulse.com/mcp`): Live 56-provider cloud/AI/DevOps/database status (including DeepSeek, NVIDIA NIM, Moonshot Kimi, Qwen, Meta Llama, Z.ai) + 14 direct API Honesty Gap probes & cascading dependency blast-radius, package CVE/CISA-KEV/typosquatting verification, DNS/HTTP edge diagnostics, and auto-updating LLM pricing oracle.
+- **`marketpulse`** (`https://quorumpulse.com/markets/mcp`): SEC EDGAR filings & 6 XBRL financials + margins/YoY growth + Form 4 insider activity across 10,000+ US tickers, multi-ticker peer comparisons (`compare_sec_companies`), FRED/ECB macro rates, and 56-provider outage/KEV sector catalysts.
 - **`pulseguard`** (`https://quorumpulse.com/guard/mcp`): `<10ms` indirect prompt-injection & secret-leak firewall, SSRF-safe injection-scrubbed Web-to-Markdown reader (`fetch_clean_page`), BM25 dynamic MCP tool-catalog compressor with tool-description poisoning shield, and runaway loop/outage circuit breaker.
+
+## Built-In Gemini CLI Slash Commands
+- `/quorumpulse:health [category-or-providers]` — Live 56-provider status, P95 latency & Honesty Gap check.
+- `/quorumpulse:audit [packages-or-url]` — Package CVE/CISA-KEV/slopsquatting audit or injection-scrubbed page reader.
+- `/quorumpulse:sec [ticker(s)]` — Canonical SEC EDGAR XBRL financials, Form 4 insiders & peer comps.
 
 ## Automatic Usage Guidance
 - **Before installing or upgrading packages** (`npm`, `pip`, `cargo`, `go`): call `verify_package_safety` to check typosquatting, CVEs, CISA KEV active exploitation, license, and release drift.

@@ -36,4 +36,4 @@ Configure one or all three remote endpoints directly in Cline's MCP settings (`c
   ```
 
 ## Verification
-After adding the config, verify connectivity by listing tools on `infrapulse` (4 tools: `check_stack_health`, `verify_package_safety`, `diagnose_endpoint`, `compare_llm_models`), `marketpulse` (3 tools), and `pulseguard` (3 tools).
+After adding the config, verify connectivity by listing tools on `infrapulse` (4 tools: `check_stack_health`, `verify_package_safety`, `diagnose_endpoint`, `compare_llm_models`), `marketpulse` (4 tools: `get_sec_filings_and_financials`, `get_macro_pulse`, `get_sector_catalysts`, `compare_sec_companies`), and `pulseguard` (4 tools: `scan_payload_security`, `compress_tool_catalog`, `check_loop_and_budget_guard`, `fetch_clean_page`).

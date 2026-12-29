@@ -1,6 +1,6 @@
 ---
 name: quorumpulse
-description: Use QuorumPulse's zero-login remote MCP servers (InfraPulse, MarketPulse & PulseGuard) for 50-provider cloud/AI outage checks, package CVE/typosquatting verification, live LLM pricing, SEC EDGAR financials & macro rates, prompt-injection scanning, and MCP tool-catalog compression.
+description: Use QuorumPulse's zero-login remote MCP servers (InfraPulse, MarketPulse & PulseGuard) for 56-provider cloud/AI outage checks & 14 API Honesty Probes, package CVE/typosquatting verification, live LLM pricing, SEC EDGAR financials & macro rates, prompt-injection scanning, safe web reading, and MCP tool-catalog compression.
 ---
 
 # QuorumPulse — Ground Truth & Edge Guardrails

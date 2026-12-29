@@ -1,0 +1,8 @@
+description = "Fetch canonical SEC EDGAR XBRL financials, margins, Form 4 insiders & peer comparisons via QuorumPulse MarketPulse."
+prompt = """
+Use QuorumPulse's `marketpulse` MCP server to pull verified SEC EDGAR financials and filings for: "{{args}}"
+
+- If 2 to 5 US stock tickers are provided (e.g. `NVDA AMD AVGO`), call `compare_sec_companies` for a side-by-side XBRL comparison of Revenue, Operating/Net Margins, YoY Growth, Cash Flow, Diluted EPS, Form 4 insider activity, and metric leaders.
+- If 1 ticker is provided (or none, defaulting to `NVDA`), call `get_sec_filings_and_financials` and include the latest 8-K/10-K/10-Q/Form 4 links.
+- Always anchor every financial figure and filing to its returned canonical `sec.gov` URL.
+"""
