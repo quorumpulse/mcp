@@ -1,7 +1,7 @@
 {
   "name": "quorumpulse",
-  "version": "2.2.1",
-  "description": "Verified ground truth & edge guardrails for AI agents: 56-provider live cloud/AI status & 14 API Honesty Probes, CVE/CISA-KEV/typosquatting package safety, SEC EDGAR XBRL & FRED/ECB macro, plus <10ms prompt-injection firewall, safe web reader & BM25 MCP token compressor.",
+  "version": "2.5.0",
+  "description": "Verified ground truth & edge guardrails for AI agents: 56-provider live cloud/AI status & 14 direct API divergence probes, CVE/CISA-KEV/ENISA-EUVD/typosquatting package safety, SEC EDGAR XBRL & FRED/ECB macro, plus <10ms prompt-injection firewall, safe web reader & BM25 MCP token compressor.",
   "author": "QuorumPulse",
   "contextFileName": "GEMINI.md",
   "settings": [

@@ -3,13 +3,19 @@
 [![License: Proprietary](https://img.shields.io/badge/License-All%20Rights%20Reserved-64748b.svg)](LICENSE)
 [![Transport: Streamable HTTP](https://img.shields.io/badge/MCP-Streamable%20HTTP-38bdf8.svg)](https://quorumpulse.com)
 [![Edge: Cloudflare Workers](https://img.shields.io/badge/Hosted-Cloudflare%20Global%20Edge-f38020.svg)](https://quorumpulse.com)
+[![npm CLI: quorumpulse](https://img.shields.io/badge/npm-quorumpulse%20(0%20deps%20MIT)-cb3837.svg)](https://www.npmjs.com/package/quorumpulse)
 
-**Verified consensus ground truth and edge guardrails for AI agents—three ultra-lean, sub-50ms remote Model Context Protocol (MCP) servers with `readOnlyHint` annotations, built-in MCP Prompts, and zero login walls.**
+**Verified consensus ground truth and edge guardrails for AI agents—three ultra-lean, sub-50ms remote Model Context Protocol (MCP) servers with `readOnlyHint` annotations, built-in MCP Prompts, native `Accept: text/markdown` edge negotiation, and zero login walls.**
 
 - **Website & Live Edge Demos:** https://quorumpulse.com
-- **Live AI & Cloud Reliability Leaderboard:** https://quorumpulse.com/benchmarks *(HTML + JSON)*
-- **Live Head-to-Head Provider Comparisons:** https://quorumpulse.com/compare *(22 curated + 1,540 dynamic 56×56 AI & cloud matchups, e.g. `/compare/openai-vs-deepseek`)*
-- **5-Engine Universal Alert Hub (Free Slack/Discord/n8n):** https://quorumpulse.com/alerts *(Outages & Honesty Gaps, Remote MCP Rug-Pull Watchdog, LLM Price Drops, SEC 8-K/Form 4, CISA KEV)*
+- **Zero-Dependency MIT Security CLI (`npx quorumpulse audit`):** https://www.npmjs.com/package/quorumpulse · https://github.com/quorumpulse/cli *(100% offline local MCP & skill audit + `<5ms` local-parse `PreToolUse` hook)*
+- **2026 MCP Supply-Chain Advisories & Hardened `PreToolUse` Guide:** https://quorumpulse.com/advisories/mcp-supply-chain · https://quorumpulse.com/guides/claude-code-pretooluse-security *(LeaderboardCoup, ClawHavoc, `CVE-2026-21852`, `mcp-atlassian`, `0.0.0.0` Neighborjack)*
+- **Unified ENISA EUVD + CISA KEV Bulletin & Free RSS 2.0:** https://quorumpulse.com/euvd · https://quorumpulse.com/euvd/feed.xml · https://quorumpulse.com/kev-bulletin · https://quorumpulse.com/kev-bulletin/feed.xml
+- **AI & n8n Agency Monitoring & Free Reference-Oracle SLA Template:** https://quorumpulse.com/agency · https://quorumpulse.com/agency/sla-template *(client heartbeats, neutral `/verify/:id` receipts & print-to-PDF reports)*
+- **EU Trust Center & Compliance Evidence Hub (DORA / NIS2 / CRA / AI Act):** https://quorumpulse.com/trust (`/trust?format=json`) · `/lt/nksc-2027` · `/cra-article-14` · `/dora-incident-log` · `/ai-act-2026-1744`
+- **Live AI & Cloud Reliability Leaderboard:** https://quorumpulse.com/benchmarks *(HTML + JSON CC BY 4.0 dataset)*
+- **Live Head-to-Head Provider Comparisons:** https://quorumpulse.com/compare *(44 curated + 1,540 dynamic 56×56 AI & cloud matchups, e.g. `/compare/openai-vs-deepseek`)*
+- **5-Engine Universal Alert Hub (Free Slack/Discord/n8n):** https://quorumpulse.com/alerts *(Outages & Observed API Divergence, Remote MCP Rug-Pull Watchdog, LLM Price Drops, SEC 8-K/Form 4, CISA KEV)*
 - **Factual Vendor Alternatives Comparison:** https://quorumpulse.com/alternatives *(vs StatusGator, sec-api.io, Snyk, DIY scripts)*
 - **Interactive MCP Tool Bloat & Poisoning Grader:** https://quorumpulse.com/audit *(free edge audit)*
 - **Interactive Safe Web-to-Markdown Edge Reader:** https://quorumpulse.com/reader *(prompt-injection-scrubbed)*
@@ -28,13 +34,19 @@
 
 | Server | Tools | Cursor | VS Code |
 | :--- | :--- | :---: | :---: |
-| **InfraPulse** (`https://quorumpulse.com/mcp`) | 56-provider status (incl. DeepSeek, NVIDIA NIM, Qwen, Moonshot, Meta, Z.ai) + 14 Honesty Probes, CVE/KEV, DNS/HTTP, live LLM oracle | [![Add to Cursor](https://img.shields.io/badge/Cursor-Install_InfraPulse-0ea5e9?style=flat-square)](https://cursor.com/en/install-mcp?name=infrapulse&config=eyJ0eXBlIjoiaHR0cCIsInVybCI6Imh0dHBzOi8vcXVvcnVtcHVsc2UuY29tL21jcCJ9) | [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_InfraPulse-007acc?style=flat-square)](https://vscode.dev/redirect/mcp/install?name=infrapulse&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fquorumpulse.com%2Fmcp%22%7D) |
+| **InfraPulse** (`https://quorumpulse.com/mcp`) | 56-provider status (incl. DeepSeek, NVIDIA NIM, Qwen, Moonshot, Meta, Z.ai) + 14 direct API divergence probes, CVE/KEV, DNS/HTTP, live LLM oracle | [![Add to Cursor](https://img.shields.io/badge/Cursor-Install_InfraPulse-0ea5e9?style=flat-square)](https://cursor.com/en/install-mcp?name=infrapulse&config=eyJ0eXBlIjoiaHR0cCIsInVybCI6Imh0dHBzOi8vcXVvcnVtcHVsc2UuY29tL21jcCJ9) | [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_InfraPulse-007acc?style=flat-square)](https://vscode.dev/redirect/mcp/install?name=infrapulse&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fquorumpulse.com%2Fmcp%22%7D) |
 | **MarketPulse** (`https://quorumpulse.com/markets/mcp`) | SEC EDGAR XBRL (10k+ tickers), FRED/ECB macro, catalysts | [![Add to Cursor](https://img.shields.io/badge/Cursor-Install_MarketPulse-8b5cf6?style=flat-square)](https://cursor.com/en/install-mcp?name=marketpulse&config=eyJ0eXBlIjoiaHR0cCIsInVybCI6Imh0dHBzOi8vcXVvcnVtcHVsc2UuY29tL21hcmtldHMvbWNwIn0%3D) | [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_MarketPulse-007acc?style=flat-square)](https://vscode.dev/redirect/mcp/install?name=marketpulse&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fquorumpulse.com%2Fmarkets%2Fmcp%22%7D) |
 | **PulseGuard** (`https://quorumpulse.com/guard/mcp`) | `<10ms` prompt-injection firewall, BM25 compressor, loop-breaker | [![Add to Cursor](https://img.shields.io/badge/Cursor-Install_PulseGuard-10b981?style=flat-square)](https://cursor.com/en/install-mcp?name=pulseguard&config=eyJ0eXBlIjoiaHR0cCIsInVybCI6Imh0dHBzOi8vcXVvcnVtcHVsc2UuY29tL2d1YXJkL21jcCJ9) | [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_PulseGuard-007acc?style=flat-square)](https://vscode.dev/redirect/mcp/install?name=pulseguard&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fquorumpulse.com%2Fguard%2Fmcp%22%7D) |
 
 ## Quick Connect (CLI & JSON)
 
 All three endpoints run natively over **Streamable HTTP** with zero Docker/local installs, zero API keys required for the free tier, `readOnlyHint: true` annotations for frictionless agent auto-approval, and unlimited free `tools/list` discovery.
+
+### Offline Local MCP & Skill Supply-Chain Audit (0-Dep MIT CLI)
+```bash
+npx quorumpulse audit --dir .
+```
+100% offline by default (0 bytes transmitted) — audits Cursor, Claude Desktop, Claude Code, Windsurf, and VS Code MCP configs, repository `.claude/settings.json` (`CVE-2026-21852`), and local skill folders (`LeaderboardCoup`, `ClawHavoc`, `mcp-atlassian`, `0.0.0.0` Neighborjack, unpinned `npx -y`, plaintext env secrets). Includes a `<5ms` local-parse `PreToolUse` / `beforeShellExecution` / `BeforeTool` hook (`npx quorumpulse hook`). Source: https://github.com/quorumpulse/cli
 
 ### Universal Agent Skill (`skills.sh` — Claude Code, Cursor, Copilot, Gemini CLI, Codex)
 ```bash
@@ -126,7 +138,7 @@ curl -X POST https://quorumpulse.com/api/v1/alerts/webhooks \
 [![Anthropic Status](https://quorumpulse.com/status/anthropic/badge.svg)](https://quorumpulse.com/status/anthropic)
 ```
 
-*(With a QuorumPulse Indie or Pro API key, pass `"headers": { "Authorization": "Bearer sc_live_..." }` — one key unlocks all 3 MCP servers and all REST endpoints.)*
+*(With a QuorumPulse Starter, Indie, or Pro API key, pass `"headers": { "Authorization": "Bearer sc_live_..." }` — one key unlocks all 3 MCP servers and all REST endpoints.)*
 
 ---
 
@@ -136,8 +148,8 @@ curl -X POST https://quorumpulse.com/api/v1/alerts/webhooks \
 
 | Tool | Purpose | Authoritative Sources |
 | :--- | :--- | :--- |
-| **`check_stack_health`** | Real-time status, active incidents, degraded components, **cascading dependency blast-radius**, 30d uptime %, and **silent latency anomaly detection** (≥3× 30d rolling baseline) across **56 Internet backbone providers** (`cloud`: aws, gcp, azure, cloudflare, vercel, digitalocean, render, netlify, flyio, hashicorp; `ai`: openai, anthropic, groq, mistral, perplexity, cursor, elevenlabs, fireworks, cohere, deepseek, nvidia, moonshot, qwen, meta, zai; `devops`: github, npm, pypi, docker, sentry, linear, atlassian, bitbucket, circleci, grafana, postman, snyk; `data`: supabase, mongodb, snowflake, confluent, pinecone, upstash, clerk; `commerce`: stripe, shopify, coinbase, hubspot; `comms`: slack, twilio, discord, resend, sendgrid, figma, notion; `gaming`: steam) + **14 direct API Honesty Gap probes**. Supports `category` presets (`ai`, `cloud`, `devops`, `data`, `all`). | Atlassian Statuspage v2, AWS & Azure Health RSS, GCP JSON, Slack v2, 14 Edge API Probes, 30d D1 Baselines |
-| **`verify_package_safety`** | Batch-verifies 1–10 packages (`npm`, `PyPI`, `crates.io`, `Go`) for live existence, **typosquatting/slopsquatting distance**, latest version, **license, release staleness, major-version drift**, deprecation, CVEs/GHSAs, and active exploitation. | Live npm & PyPI registries, OSV.dev `/v1/querybatch`, CISA KEV |
+| **`check_stack_health`** | Real-time status, active incidents, degraded components, **cascading dependency blast-radius**, 30d uptime %, and **silent latency anomaly detection** (≥3× 30d rolling baseline) across **56 Internet backbone providers** (`cloud`: aws, gcp, azure, cloudflare, vercel, digitalocean, render, netlify, flyio, hashicorp; `ai`: openai, anthropic, groq, mistral, perplexity, cursor, elevenlabs, fireworks, cohere, deepseek, nvidia, moonshot, qwen, meta, zai; `devops`: github, npm, pypi, docker, sentry, linear, atlassian, bitbucket, circleci, grafana, postman, snyk; `data`: supabase, mongodb, snowflake, confluent, pinecone, upstash, clerk; `commerce`: stripe, shopify, coinbase, hubspot; `comms`: slack, twilio, discord, resend, sendgrid, figma, notion; `gaming`: steam) + **14 direct API divergence probes**. Supports `category` presets (`ai`, `cloud`, `devops`, `data`, `all`). | Atlassian Statuspage v2, AWS & Azure Health RSS, GCP JSON, Slack v2, 14 Edge API Probes, 30d D1 Baselines |
+| **`verify_package_safety`** | Batch-verifies 1–10 packages (`npm`, `PyPI`, `crates.io`, `Go`) for live existence, **typosquatting/slopsquatting distance**, latest version, **license, release staleness, major-version drift**, deprecation, CVEs/GHSAs, and active exploitation. | Live npm & PyPI registries, OSV.dev `/v1/querybatch`, CISA KEV & ENISA EUVD |
 | **`diagnose_endpoint`** | Edge network triage for any public domain/URL: DNS (`A`/`AAAA`/`CNAME`/`TXT`/`MX` + DNSSEC) + SSRF-hardened HTTP/TLS latency, redirect chain, and headers. Never returns untrusted HTML. | Cloudflare DoH (`1.1.1.1`) + Edge HTTP probe |
 | **`compare_llm_models`** | Auto-updating LLM pricing, context limits, deprecations, and cheapest healthy cross-provider fallback across OpenAI, Anthropic, Google Gemini, Mistral, Groq, DeepSeek, xAI, Qwen, and Moonshot Kimi joined live with outage feeds. | Live 6h pricing sync + curated fallback + live health join |
 
@@ -200,10 +212,10 @@ Every tool is also available over standard HTTPS REST (see [examples/smoke-test.
 
 | Tier | Price | Quota |
 | :--- | :--- | :--- |
-| **Free Discovery** | **€0** *(no signup)* | Unlimited `tools/list` + **30 calls/day** per IP across all 12 tools |
+| **Free Discovery** | **€0** *(no signup)* | Unlimited `tools/list` + **30 calls/day** per IP across all 12 tools + free `/euvd` & `/kev-bulletin` RSS + offline `npx quorumpulse audit` |
 | **Starter Pack** | **€5 one-time** | **10,000 never-expiring calls** + **2 Custom API Monitors** + **3 Outage Webhooks** + 5-ticker SEC compare |
 | **Indie Developer** | **€9 / month** | **25,000 calls/month** + **5 Custom API Monitors** + **5 Outage Webhooks** + instant Bearer key |
-| **Pro & Team** | **€29 / month** | **150,000 calls/month** + **15 Custom API Monitors** + **10 Outage Webhooks** + priority edge & EU EUR invoices |
+| **Pro & Team** | **€29 / month** | **150,000 calls/month** + **15 Custom API Monitors** + **10 Outage Webhooks** + agency client heartbeats & EU EUR invoices |
 
 Upgrade anytime at **https://quorumpulse.com/pricing**.
 
@@ -211,6 +223,6 @@ Upgrade anytime at **https://quorumpulse.com/pricing**.
 
 ## Repository Contents
 
-This public repository hosts documentation, Official MCP Registry manifests (`server.json`, `markets-server.json`, `guard-server.json`), Glama ownership verification (`glama.json`), and client integration examples for QuorumPulse's managed remote MCP services.
+This public repository hosts documentation, Official MCP Registry manifests (`server.json`, `markets-server.json`, `guard-server.json`), Glama ownership verification (`glama.json`), Gemini CLI / Claude Code / Cursor plugin manifests, and client integration examples for QuorumPulse's managed remote MCP services.
 
 © 2026 QuorumPulse. All rights reserved. *(Client integration snippets in `examples/` may be freely used to connect to QuorumPulse services.)*
