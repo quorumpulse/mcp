@@ -1,0 +1,133 @@
+{
+  "name": "Sub-10ms Prompt-Injection & PII Firewall for Webhook / Email AI Agents",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Zero-Token Prompt-Injection & PII Firewall (<10ms)\n\nUnlike LLM-based guardrails that burn tokens and add 1–3s of latency, this workflow deterministically scans untrusted inbound webhooks/emails via QuorumPulse (`POST /api/v1/guard/scan`) before your AI Agent ever sees the text.\n\n- **Safe / Redacted:** Passes `redacted_text` (with leaked API keys & PII masked) to your downstream AI Agent.\n- **Prompt Injection Detected:** Quarantines the payload and routes to your security alert branch.\n\n**Free 500/mo API key (no card):** https://quorumpulse.com/n8n",
+        "height": 260,
+        "width": 460,
+        "color": 3
+      },
+      "id": "note-fw",
+      "name": "Firewall Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-260, -200]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "guarded-agent-intake",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "wh-intake",
+      "name": "Untrusted Webhook Intake",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [-200, 180]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://quorumpulse.com/api/v1/guard/scan",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: String($json.body?.message || $json.message || ''), direction: 'both', redact: true }) }}",
+        "options": {
+          "timeout": 8000
+        }
+      },
+      "id": "qp-scan",
+      "name": "QuorumPulse <10ms Firewall",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [60, 180]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-safe",
+              "leftValue": "={{ $json.verdict }}",
+              "rightValue": "block",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "if-safe",
+      "name": "Safe for AI Agent?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [320, 180]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            { "id": "safe-text", "name": "sanitized_prompt", "value": "={{ $json.redacted_text }}", "type": "string" },
+            { "id": "safe-verdict", "name": "firewall_verdict", "value": "={{ $json.verdict }}", "type": "string" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "branch-allow",
+      "name": "Pass Redacted Input to AI Agent",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [580, 80]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            { "id": "blk-status", "name": "quarantined", "value": true, "type": "boolean" },
+            { "id": "blk-risk", "name": "risk_score", "value": "={{ $json.risk_score }}", "type": "number" },
+            { "id": "blk-rules", "name": "triggered_rules", "value": "={{ ($json.findings || []).map(f => f.rule).join(', ') }}", "type": "string" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "branch-quarantine",
+      "name": "Quarantine & Alert Security",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [580, 280]
+    }
+  ],
+  "connections": {
+    "Untrusted Webhook Intake": {
+      "main": [[{ "node": "QuorumPulse <10ms Firewall", "type": "main", "index": 0 }]]
+    },
+    "QuorumPulse <10ms Firewall": {
+      "main": [[{ "node": "Safe for AI Agent?", "type": "main", "index": 0 }]]
+    },
+    "Safe for AI Agent?": {
+      "main": [
+        [{ "node": "Pass Redacted Input to AI Agent", "type": "main", "index": 0 }],
+        [{ "node": "Quarantine & Alert Security", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": { "executionOrder": "v1" },
+  "meta": { "templateCredsSetupCompleted": true }
+}

@@ -1,0 +1,112 @@
+{
+  "name": "Blame-Proof Agency Stack Monitor (56 AI/Cloud Providers + Silent LLM Price-Hike Radar)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Blame-Proof Agency Stack & Silent LLM Price Monitor\n\nStop waking up to clients blaming your n8n workflow when OpenAI, Anthropic, or Stripe had a silent API outage — or when a model host silently hiked token prices.\n\n1. Every 15 minutes, polls QuorumPulse's direct API divergence probes (`GET /api/v1/stack-health?providers=openai,anthropic,cloudflare,stripe,supabase`).\n2. Also checks `GET /radar?format=json` for recent silent LLM price shifts.\n3. Formats a timestamped, neutral proof summary ready to send to Slack, Discord, or Telegram.\n\n**Free 500/mo API key & Agency PDF Reports:** https://quorumpulse.com/n8n",
+        "height": 280,
+        "width": 470,
+        "color": 4
+      },
+      "id": "note-agency",
+      "name": "Agency Monitor Guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-260, -220]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "minutes", "minutesInterval": 15 }]
+        }
+      },
+      "id": "sched-15m",
+      "name": "Every 15 Minutes",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [-200, 180]
+    },
+    {
+      "parameters": {
+        "url": "https://quorumpulse.com/api/v1/stack-health?providers=openai,anthropic,cloudflare,stripe,supabase",
+        "options": { "timeout": 10000 }
+      },
+      "id": "http-health",
+      "name": "Poll 5 Core Client Providers",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [60, 180]
+    },
+    {
+      "parameters": {
+        "jsCode": "const results = $input.first().json.results || [];\nconst issues = results.filter(r => r.status !== 'operational' || r.edge_api_probe?.honesty_gap || r.edge_api_probe?.api_ok === false);\nreturn [{ json: { has_issue: issues.length > 0, checked_at: new Date().toISOString(), issue_count: issues.length, summary: issues.map(i => `${i.provider}: status=${i.status}, divergence=${Boolean(i.edge_api_probe?.honesty_gap)}, ttfb=${i.edge_api_probe?.ttfb_ms ?? 'n/a'}ms`).join(' | '), issues } }];"
+      },
+      "id": "code-eval",
+      "name": "Detect Outages & Silent Divergence",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [320, 180]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-issue",
+              "leftValue": "={{ $json.has_issue }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "if-issue",
+      "name": "Upstream Issue Detected?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [560, 180]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            { "id": "alert-txt", "name": "alert_message", "value": "=⚠️ QuorumPulse Upstream Alert ({{ $json.checked_at }}): {{ $json.summary }} — Live proof: https://quorumpulse.com/status", "type": "string" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "fmt-alert",
+      "name": "Format Client-Ready Proof Alert",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [820, 100]
+    }
+  ],
+  "connections": {
+    "Every 15 Minutes": {
+      "main": [[{ "node": "Poll 5 Core Client Providers", "type": "main", "index": 0 }]]
+    },
+    "Poll 5 Core Client Providers": {
+      "main": [[{ "node": "Detect Outages & Silent Divergence", "type": "main", "index": 0 }]]
+    },
+    "Detect Outages & Silent Divergence": {
+      "main": [[{ "node": "Upstream Issue Detected?", "type": "main", "index": 0 }]]
+    },
+    "Upstream Issue Detected?": {
+      "main": [[{ "node": "Format Client-Ready Proof Alert", "type": "main", "index": 0 }], []]
+    }
+  },
+  "pinData": {},
+  "settings": { "executionOrder": "v1" },
+  "meta": { "templateCredsSetupCompleted": true }
+}

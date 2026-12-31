@@ -1,0 +1,155 @@
+{
+  "name": "Safe Web-to-Markdown Reader for AI Agents (Anti-Prompt-Injection & SSRF-Safe)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Safe Web-to-Markdown Reader for AI Agents\n\n**Replaces brittle 4-node scraping chains & expensive scraper bills.**\n\n1. Calls QuorumPulse's SSRF-safe edge reader (`POST https://quorumpulse.com/api/v1/guard/read`).\n2. Strips hidden HTML prompt injections (`display:none`, `<script>`, injection traps) before your LLM sees the page.\n3. Branches cleanly on `blocked_or_paywalled` or `security_audit.verdict`.\n\n**Free Tier:** Works out of the box (15/day anonymous) or grab a free 500/mo API key (email only, zero card) at **https://quorumpulse.com/n8n** and add an `Authorization: Bearer YOUR_KEY` header.",
+        "height": 280,
+        "width": 440,
+        "color": 5
+      },
+      "id": "note-overview",
+      "name": "Setup & Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-260, -200]
+    },
+    {
+      "parameters": {},
+      "id": "trigger-manual",
+      "name": "When clicking Execute workflow",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [-200, 180]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "url-1",
+              "name": "target_url",
+              "value": "https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.agent/",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "set-url",
+      "name": "Set Target URL",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [40, 180]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://quorumpulse.com/api/v1/guard/read",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ url: $json.target_url, max_chars: 12000, include_links: true }) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "qp-read",
+      "name": "QuorumPulse Safe Web Reader",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [280, 180]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-not-blocked",
+              "leftValue": "={{ $json.blocked_or_paywalled }}",
+              "rightValue": false,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "if-clean",
+      "name": "Readable & Not Paywalled?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [520, 180]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            { "id": "out-title", "name": "title", "value": "={{ $json.title }}", "type": "string" },
+            { "id": "out-md", "name": "clean_markdown", "value": "={{ $json.markdown }}", "type": "string" },
+            { "id": "out-verdict", "name": "security_verdict", "value": "={{ $json.security_audit.verdict }}", "type": "string" },
+            { "id": "out-stripped", "name": "injections_stripped", "value": "={{ $json.security_audit.hidden_html_injections_detected }}", "type": "number" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "out-ready",
+      "name": "Clean Markdown Ready for LLM",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [780, 80]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            { "id": "fb-msg", "name": "status", "value": "paywalled_or_blocked", "type": "string" },
+            { "id": "fb-http", "name": "http_status", "value": "={{ $json.http_status }}", "type": "number" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "out-fallback",
+      "name": "Handle Paywall or Block",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [780, 280]
+    }
+  ],
+  "connections": {
+    "When clicking Execute workflow": {
+      "main": [[{ "node": "Set Target URL", "type": "main", "index": 0 }]]
+    },
+    "Set Target URL": {
+      "main": [[{ "node": "QuorumPulse Safe Web Reader", "type": "main", "index": 0 }]]
+    },
+    "QuorumPulse Safe Web Reader": {
+      "main": [[{ "node": "Readable & Not Paywalled?", "type": "main", "index": 0 }]]
+    },
+    "Readable & Not Paywalled?": {
+      "main": [
+        [{ "node": "Clean Markdown Ready for LLM", "type": "main", "index": 0 }],
+        [{ "node": "Handle Paywall or Block", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": { "executionOrder": "v1" },
+  "meta": { "templateCredsSetupCompleted": true }
+}
