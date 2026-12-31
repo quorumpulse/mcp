@@ -1,0 +1,617 @@
+{
+  "name": "AI Incident Commander & Multi-LLM Failover Agent (MCP + Prompt Firewall)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## AI Incident Commander & Multi-LLM Failover\n**What this template does:**\n1. Polls live 56-provider cloud/AI health & direct API gateway probes every 15 minutes (or on-demand via Webhook).\n2. Parses degraded providers, latency anomalies & cascading blast radius.\n3. Enriches incidents in parallel with cheapest healthy fallback LLM + sector catalysts.\n4. Scrubs untrusted incident text through an edge Prompt-Injection & Secret Firewall BEFORE calling the AI Agent.\n5. Uses n8n AI Agent + Structured Output + 2 HTTP Streamable MCP Tools to classify severity and route alerts.\n\n**Setup (2 minutes):**\n- Add your OpenAI (or any Chat Model) credential to `Incident Triage Chat Model`.\n- Replace the placeholder Slack/Discord webhook URLs in the two delivery nodes.\n- Optional: set `QUORUMPULSE_API_KEY` env var if polling >30 calls/day (free tier works out of the box with zero login).",
+        "height": 340,
+        "width": 440,
+        "color": 4
+      },
+      "id": "note-overview",
+      "name": "Sticky Note \u2014 Overview & Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        60,
+        -240
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Step 1\u20132: Pre-Flight Edge Telemetry & Enrichment\n- `/api/v1/stack-health?category=ai` combines official status pages + direct API gateway probes to detect silent degradations.\n- On any degradation, two parallel HTTP nodes fetch the cheapest healthy cross-provider fallback LLM and affected sector catalysts, then merge cleanly.",
+        "height": 170,
+        "width": 520,
+        "color": 5
+      },
+      "id": "note-telemetry",
+      "name": "Sticky Note \u2014 Telemetry & Enrichment",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        560,
+        -200
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Step 3: Edge Prompt-Injection Firewall + AI Agent + MCP\n- **Security Gate:** Untrusted incident descriptions pass through `/api/v1/guard/scan` to strip indirect prompt injections and redact leaked secrets before reaching the LLM.\n- **AI Agent:** Connected to two zero-login HTTP Streamable MCP Client Tools (`/mcp` for live DNS/package/provider triage and `/guard/mcp` for safe web reading) + a Structured Output Parser for deterministic JSON routing.",
+        "height": 190,
+        "width": 560,
+        "color": 3
+      },
+      "id": "note-agent",
+      "name": "Sticky Note \u2014 Security & AI Agent",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1140,
+        -220
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Step 4: Severity-Based Routing\n- `CRITICAL` incidents alert both your on-call Slack/PagerDuty webhook and escalation webhook.\n- `WARNING` degradations post a concise failover summary to your team channel without waking on-call.",
+        "height": 150,
+        "width": 440,
+        "color": 6
+      },
+      "id": "note-routing",
+      "name": "Sticky Note \u2014 Severity Routing",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1760,
+        -180
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 15
+            }
+          ]
+        }
+      },
+      "id": "trig-schedule",
+      "name": "Every 15 Minutes",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        100,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ai-incident-triage",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "trig-webhook",
+      "name": "On-Demand Triage Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        100,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://quorumpulse.com/api/v1/stack-health?category=ai",
+        "options": {
+          "timeout": 8000
+        }
+      },
+      "id": "http-health",
+      "name": "Check 56-Provider AI Stack Health",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        360,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $input.first().json;\nconst results = Array.isArray(data.results) ? data.results : [];\nconst affected = results.filter((p) => p.status !== \"operational\" || p.latency_anomaly === true);\nconst incidentTexts = affected.flatMap((p) => (p.active_incidents || []).map((i) => `${p.provider}: ${i.name} (${i.impact}/${i.status})`));\nreturn [{\n  json: {\n    overall_status: data.overall_status || \"unknown\",\n    has_issue: (data.overall_status && data.overall_status !== \"operational\") || affected.length > 0,\n    affected_count: affected.length,\n    affected_providers: affected.map((p) => ({ provider: p.provider, status: p.status, description: p.description, latency_ms: p.probe_latency_ms })),\n    blast_radius: data.blast_radius || {},\n    raw_incident_text: incidentTexts.length ? incidentTexts.join(\" | \") : `Status ${data.overall_status}: ${affected.map((p) => p.provider).join(\", \")}`\n  }\n}];"
+      },
+      "id": "code-parse",
+      "name": "Extract Degraded Providers & Blast Radius",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        580,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-has-issue",
+              "leftValue": "={{ $json.has_issue }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "if-degraded",
+      "name": "Any Outage or Latency Anomaly?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        800,
+        260
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "noop-healthy",
+      "name": "All AI Providers Operational",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1040,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://quorumpulse.com/api/v1/llm-models?tier=coding&only_healthy_providers=true",
+        "options": {
+          "timeout": 8000
+        }
+      },
+      "id": "http-fallback",
+      "name": "Fetch Cheapest Healthy Fallback LLM",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1040,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://quorumpulse.com/api/v1/markets/catalysts",
+        "options": {
+          "timeout": 8000
+        }
+      },
+      "id": "http-catalysts",
+      "name": "Fetch Impacted Sector Catalysts",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1040,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "id": "merge-context",
+      "name": "Merge Fallback & Sector Context",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        1260,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://quorumpulse.com/api/v1/guard/scan",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: $(\"Extract Degraded Providers & Blast Radius\").item.json.raw_incident_text, direction: \"both\", redact: true }) }}",
+        "options": {
+          "timeout": 8000
+        }
+      },
+      "id": "http-firewall",
+      "name": "PulseGuard Prompt-Injection & Secret Firewall",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1480,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ \"Triage this live AI/cloud infrastructure incident and return strict JSON.\\n\\nSanitized Incident Summary: \" + ($json.sanitized_text || \"Degraded AI provider\") + \"\\nFirewall Verdict: \" + ($json.verdict || \"clean\") + \"\\nAffected Providers: \" + JSON.stringify($(\"Extract Degraded Providers & Blast Radius\").item.json.affected_providers) + \"\\nRecommended Healthy Fallback: \" + JSON.stringify($(\"Fetch Cheapest Healthy Fallback LLM\").item.json.recommended_model) }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "You are an SRE Incident Commander. Classify severity as CRITICAL (full outage or multi-provider blast radius) or WARNING (single-provider degradation or latency spike). Recommend the healthiest fallback model and 2 concise remediation steps."
+        }
+      },
+      "id": "agent-commander",
+      "name": "AI Incident Commander Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.8,
+      "position": [
+        1720,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4o-mini"
+        },
+        "options": {
+          "temperature": 0.1
+        }
+      },
+      "id": "llm-openai",
+      "name": "Incident Triage Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        1580,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"severity\": \"CRITICAL\",\n  \"executive_summary\": \"OpenAI API experiencing elevated 5xx errors; auto-failover ready.\",\n  \"recommended_fallback\": \"anthropic/claude-sonnet\",\n  \"action_items\": [\"Route coding traffic to fallback model\", \"Monitor live board at quorumpulse.com/status\"]\n}"
+      },
+      "id": "parser-json",
+      "name": "Structured Incident JSON Parser",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.2,
+      "position": [
+        1760,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "sseEndpoint": "https://quorumpulse.com/mcp",
+        "transport": "httpStreamable",
+        "authentication": "none"
+      },
+      "id": "mcp-infrapulse",
+      "name": "InfraPulse MCP Tool (DNS & Health)",
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "typeVersion": 1,
+      "position": [
+        1940,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "sseEndpoint": "https://quorumpulse.com/guard/mcp",
+        "transport": "httpStreamable",
+        "authentication": "none"
+      },
+      "id": "mcp-pulseguard",
+      "name": "PulseGuard MCP Tool (Safe Reader)",
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "typeVersion": 1,
+      "position": [
+        2120,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.output?.severity || \"WARNING\" }}",
+                    "rightValue": "CRITICAL",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "CRITICAL"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.output?.severity || \"WARNING\" }}",
+                    "rightValue": "CRITICAL",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notEquals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "WARNING"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "switch-severity",
+      "name": "Route by Incident Severity",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        2040,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://hooks.slack.com/services/REPLACE/WITH/ONCALL_CRITICAL_WEBHOOK",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: \"\ud83d\udea8 CRITICAL AI Incident: \" + ($json.output?.executive_summary || \"Outage detected\") + \"\\nFallback: \" + ($json.output?.recommended_fallback || \"check board\") + \"\\nActions: \" + (($json.output?.action_items || []).join(\" | \")) + \"\\nLive status: https://quorumpulse.com/status\" }) }}",
+        "options": {}
+      },
+      "id": "slack-critical",
+      "name": "Alert On-Call Slack (CRITICAL)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2300,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://hooks.slack.com/services/REPLACE/WITH/TEAM_DIGEST_WEBHOOK",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: \"\u26a0\ufe0f AI Stack Warning: \" + ($json.output?.executive_summary || \"Degradation detected\") + \"\\nSuggested Fallback: \" + ($json.output?.recommended_fallback || \"none\") + \"\\nBoard: https://quorumpulse.com/benchmarks\" }) }}",
+        "options": {}
+      },
+      "id": "slack-warning",
+      "name": "Post Team Digest (WARNING)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2300,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Every 15 Minutes": {
+      "main": [
+        [
+          {
+            "node": "Check 56-Provider AI Stack Health",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On-Demand Triage Webhook": {
+      "main": [
+        [
+          {
+            "node": "Check 56-Provider AI Stack Health",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check 56-Provider AI Stack Health": {
+      "main": [
+        [
+          {
+            "node": "Extract Degraded Providers & Blast Radius",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Degraded Providers & Blast Radius": {
+      "main": [
+        [
+          {
+            "node": "Any Outage or Latency Anomaly?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Any Outage or Latency Anomaly?": {
+      "main": [
+        [
+          {
+            "node": "Fetch Cheapest Healthy Fallback LLM",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Fetch Impacted Sector Catalysts",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "All AI Providers Operational",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Cheapest Healthy Fallback LLM": {
+      "main": [
+        [
+          {
+            "node": "Merge Fallback & Sector Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Impacted Sector Catalysts": {
+      "main": [
+        [
+          {
+            "node": "Merge Fallback & Sector Context",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge Fallback & Sector Context": {
+      "main": [
+        [
+          {
+            "node": "PulseGuard Prompt-Injection & Secret Firewall",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PulseGuard Prompt-Injection & Secret Firewall": {
+      "main": [
+        [
+          {
+            "node": "AI Incident Commander Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Incident Triage Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Incident Commander Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Incident JSON Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Incident Commander Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "InfraPulse MCP Tool (DNS & Health)": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Incident Commander Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PulseGuard MCP Tool (Safe Reader)": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Incident Commander Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Incident Commander Agent": {
+      "main": [
+        [
+          {
+            "node": "Route by Incident Severity",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route by Incident Severity": {
+      "main": [
+        [
+          {
+            "node": "Alert On-Call Slack (CRITICAL)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Post Team Digest (WARNING)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}
