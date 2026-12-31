@@ -254,7 +254,7 @@
       "id": "agent-commander",
       "name": "AI Incident Commander Agent",
       "type": "@n8n/n8n-nodes-langchain.agent",
-      "typeVersion": 1.8,
+      "typeVersion": 2,
       "position": [
         1720,
         200
